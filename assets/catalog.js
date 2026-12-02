@@ -1465,13 +1465,24 @@ function plural(n, one, few, many) {
    быть заведены как JavaScript-события в Яндекс Метрике с теми же именами. */
 (function () {
   var counter = 111842396;
-  var episodePlatforms = /(^|\.)(vk\.com|vkvideo\.ru|youtube\.com|youtu\.be|rutube\.ru|podster\.fm|music\.yandex\.ru|podcasts\.apple\.com)$/;
+  if (window.__ppKeyActionsV2) return;
+  window.__ppKeyActionsV2 = true;
+  var playedBackgrounds = new WeakSet();
+  var openedPlayers = new WeakSet();
+  var episodePlatforms = /(^|\.)(vk\.com|vk\.ru|vkvideo\.ru|youtube\.com|youtu\.be|rutube\.ru|podster\.fm|music\.yandex\.ru|podcasts\.apple\.com)$/;
 
-  function send(goal, target) {
-    if (!goal || typeof window.ym !== 'function') return;
+  function send(goal, target, provider) {
+    if (!goal || typeof window.ym !== 'function') return false;
     var params = { page: location.pathname };
     if (target) params.destination = target;
-    window.ym(counter, 'reachGoal', goal, params);
+    if (provider) params.provider = provider;
+    try {
+      window.ym(counter, 'reachGoal', goal, params);
+      return true;
+    } catch (e) {
+      // Ошибка аналитики не должна мешать ссылкам и плееру.
+      return false;
+    }
   }
 
   function goalForLink(link) {
@@ -1505,8 +1516,24 @@ function plural(n, one, few, many) {
   }, true);
 
   document.addEventListener('play', function (event) {
-    if (event.target && event.target.tagName === 'VIDEO') send('video_play');
+    var video = event.target;
+    // Фоновый ролик — не просмотр выпуска. Повтор после паузы не считаем заново.
+    if (!video || video.tagName !== 'VIDEO' || video.id !== 'reel') return;
+    if (!playedBackgrounds.has(video) && send('background_video_play')) {
+      playedBackgrounds.add(video);
+    }
   }, true);
+
+  document.addEventListener('pp:episode-player-open', function (event) {
+    var box = event.target;
+    var provider = event.detail && event.detail.provider;
+    if (['vk', 'rutube', 'youtube'].indexOf(provider) === -1) return;
+    if (!box || !box.matches || !box.matches('.yt') || !box.querySelector('iframe')) return;
+    // Это открытие плеера по клику, НЕ подтверждённое воспроизведение или досмотр.
+    if (!openedPlayers.has(box) && send('episode_player_open', null, provider)) {
+      openedPlayers.add(box);
+    }
+  });
 })();
 
 /* Лента свежих выпусков на главной: стрелки листают её на одну карточку

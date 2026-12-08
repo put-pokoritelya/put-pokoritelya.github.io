@@ -16,7 +16,7 @@
         var p = box.dataset.vk.split('_');
         var host = box.dataset.vkHash ? 'https://vk.ru' : 'https://vkvideo.ru';
         f.src = host + '/video_ext.php?oid=' + p[0] + '&id=' + p[1] +
-          (box.dataset.vkHash ? '&hash=' + encodeURIComponent(box.dataset.vkHash) + '&hd=4' : '&hd=2') + '&autoplay=1';
+          (box.dataset.vkHash ? '&hash=' + encodeURIComponent(box.dataset.vkHash) + '&hd=' + encodeURIComponent(box.dataset.vkHd || '4') : '&hd=2') + '&autoplay=1';
         f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock';
       } else {
         provider = 'youtube';

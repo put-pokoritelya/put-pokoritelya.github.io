@@ -1,4 +1,8 @@
 /* Keep the existing homepage sections and open with the video and the latest conversations. */
+#main {
+  --studio-scroll-height: 55px;
+}
+
 .studio-home {
   --studio-base: #141f2b;
   --studio-soft: #d3dae2;
@@ -8,6 +12,12 @@
   color: var(--paper);
   padding-block: clamp(20px, 2.45vw, 36px) 20px;
 }
+@media (min-width: 761px) {
+  .studio-home {
+    min-block-size: calc(100svh - var(--head-h) - 1px - var(--studio-scroll-height));
+  }
+}
+
 .studio-brand {
   display: flex;
   flex-direction: column;
@@ -21,6 +31,26 @@
   letter-spacing: .045em;
   text-transform: uppercase;
 }
+@media (min-width: 601px) and (max-width: 1080px) {
+  .hdr .nav {
+    display: flex;
+    gap: clamp(8px, calc(4vw - 22px), 20px);
+    font-size: clamp(12px, 1.4vw, 14px);
+    white-space: nowrap;
+  }
+  .hdr .menu { display: none; }
+}
+@media (min-width: 601px) and (max-width: 760px) {
+  .hdr .wrap {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-block: 12px 8px;
+  }
+  .hdr .nav { width: 100%; justify-content: space-between; }
+}
+
 .studio-intro {
   padding-bottom: clamp(12px, 1.8vw, 22px);
   margin-bottom: clamp(14px, 2vw, 24px);
@@ -51,7 +81,7 @@
   .studio-list a { grid-template-columns: 108px minmax(0, 1fr); }
 }
 
-.studio-list { min-block-size: calc(3 * (clamp(88px, 10.1vw, 128px) * .5625 + 21px)); }
+.studio-list { min-block-size: calc(4 * (clamp(88px, 10.1vw, 128px) * .5625 + 21px)); }
 .studio-list li[hidden], .studio-controls[hidden] { display: none; }
 .studio-list a { min-block-size: calc(clamp(88px, 10.1vw, 128px) * .5625 + 20px); }
 .studio-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; margin-top: auto; padding-top: 16px; }
@@ -61,7 +91,7 @@
 .studio-controls button { min-width: 44px; min-height: 44px; padding: 3px 7px; color: inherit; background: transparent; border: 1px solid var(--studio-rule); cursor: pointer; }
 .studio-controls button:hover { background: #ffffff19; }
 @media (max-width: 760px) {
-  .studio-list { min-block-size: calc(3 * (108px * .5625 + 21px)); }
+  .studio-list { min-block-size: calc(4 * (108px * .5625 + 21px)); }
   .studio-list a { min-block-size: calc(108px * .5625 + 20px); }
 }
 
@@ -88,7 +118,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 54px;
+  min-height: calc(var(--studio-scroll-height) - 1px);
   padding-inline: 8px;
   color: var(--ink);
   font: 13px var(--mono);

@@ -39,7 +39,7 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/111842396" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<link rel="stylesheet" href="assets/home-studio.css?v=20261211-spacing">
+<link rel="stylesheet" href="assets/home-studio.css?v=20261211-inline-nav">
 </head>
 <body>
 <a class="skip" href="#main">К основному содержанию</a>
@@ -92,8 +92,8 @@
             <img src="assets/photo/ilya-osokin-s3.png" alt="" width="1920" height="1080">
             <span><small>Илья Осокин</small><strong>Что тормозит робототехнику в России?</strong></span>
           </a></li>
-          <li hidden><a href="vypuski/ekaterina-filippova/">
-            <img src="assets/photo/ekaterina-filippova-s3.jpg" alt="" width="1920" height="1080" loading="lazy">
+          <li><a href="vypuski/ekaterina-filippova/">
+            <img src="assets/photo/ekaterina-filippova-s3.jpg" alt="" width="1920" height="1080">
             <span><small>Екатерина Филиппова</small><strong>Откуда во Вселенной взялись все элементы?</strong></span>
           </a></li>
           <li hidden><a href="vypuski/aleksandr-pushnoy/">
@@ -423,7 +423,7 @@
 (() => {
   const shelf = document.querySelector('.studio-shelf');
   const cards = [...shelf.querySelectorAll('.studio-list li')];
-  const perPage = 3;
+  const perPage = 4;
   const pages = Math.ceil(cards.length / perPage);
   if (pages < 2) return;
 
@@ -446,8 +446,9 @@
   function show(next, manual = false) {
     first = false;
     page = (next + pages) % pages;
+    const start = Math.min(page * perPage, cards.length - perPage);
     cards.forEach((card, index) => {
-      card.hidden = Math.floor(index / perPage) !== page;
+      card.hidden = index < start || index >= start + perPage;
     });
     const label = `${page + 1} / ${pages}`;
     status.setAttribute('aria-live', manual ? 'polite' : 'off');

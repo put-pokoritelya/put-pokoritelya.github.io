@@ -1,7 +1,5 @@
 /* Keep the existing homepage sections and open with the video and the latest conversations. */
-#main {
-  --studio-scroll-height: 55px;
-}
+#main { --studio-scroll-strip-height: 60px; }
 
 .studio-home {
   --studio-base: #141f2b;
@@ -14,7 +12,7 @@
 }
 @media (min-width: 761px) {
   .studio-home {
-    min-block-size: calc(100svh - var(--head-h) - 1px - var(--studio-scroll-height));
+    min-block-size: calc(100svh - var(--head-h) - 1px - var(--studio-scroll-strip-height));
   }
 }
 
@@ -109,25 +107,48 @@
 }
 .studio-player-controls button:hover { background: #ffffff19; }
 
+.studio-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--studio-rule);
+}
+.studio-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.studio-stats dt { color: var(--studio-soft); font-size: 12px; line-height: 1.35; }
+.studio-stats dd { margin: 0; font: 400 clamp(26px, 3vw, 36px)/1 var(--serif); }
 .studio-scroll-strip {
+  display: grid;
+  place-items: center;
+  min-height: var(--studio-scroll-strip-height);
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
 .studio-scroll {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  min-height: calc(var(--studio-scroll-height) - 1px);
-  padding-inline: 8px;
   color: var(--ink);
-  font: 13px var(--mono);
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
 }
-.studio-scroll:hover { background: var(--paper-alt); text-decoration: underline; text-underline-offset: 4px; }
-.studio-scroll:focus-visible { outline-offset: -4px; }
-.studio-scroll-strip:has(+ #geroi-plitka:target) { display: none; }
-html:has(#geroi-plitka:target) { scroll-behavior: auto; }
+.studio-scroll > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2459b9;
+  color: #fff;
+  font-size: 20px;
+}
+.studio-scroll:hover { text-decoration: underline; text-underline-offset: 3px; }
+.studio-scroll:hover > span { background: #1b4ba4; }
+@media (max-width: 760px) {
+  .studio-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 #geroi-plitka { padding-top: clamp(30px, 4vw, 52px); scroll-margin-top: var(--head-h); }
 @media (max-width: 520px) {
   .studio-brand > span { font-size: 9px; }

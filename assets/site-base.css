@@ -114,11 +114,22 @@ h1,h2,h3,h4{text-wrap:balance;scroll-margin-top:88px}
 .menu-panel a{padding:14px 22px;font-family:var(--mono);font-size:12px;font-weight:600;
   letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:none}
 .menu-panel a:hover{background:var(--paper-alt);color:var(--accent)}
-@media(max-width:1080px){.nav{display:none}.menu{display:block}}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .hdr .nav {
+    gap: clamp(8px, calc(4vw - 22px), 20px);
+    font-size: clamp(12px, 1.4vw, 14px);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .menu { display: block; }
+}
 
 /* На узком экране меню — не висящий над текстом ярлык, а лист во всю ширину:
    попасть пальцем проще, а страница под ним не просвечивает. */
 @media(max-width:760px){
+  .menu[data-open] .menu-btn{position:relative;z-index:60}
   .menu[data-open]::before{content:'';position:fixed;inset:0;z-index:59;
     background:rgba(20,17,15,.45)}
   .menu-panel{position:fixed;left:0;right:0;top:var(--head-h);min-width:0;

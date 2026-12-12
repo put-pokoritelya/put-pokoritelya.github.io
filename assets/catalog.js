@@ -1343,7 +1343,7 @@ function plural(n, one, few, many) {
 
   function matches(r) {
     if (state.ch && r.dataset.ch !== '1') return false;
-    if (state.s.length && state.s.indexOf(r.dataset.s) < 0) return false;
+    if (state.s.length && !r.dataset.s.split(',').some(function (season) { return state.s.indexOf(season) >= 0; })) return false;
     if (state.q) {
       var hay = r.dataset.q;
       return state.q.split(/\s+/).filter(Boolean).every(function (w) {

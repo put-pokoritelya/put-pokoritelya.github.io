@@ -22,10 +22,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="alternate" type="application/rss+xml" title="Путь покорителя — выпуски" href="https://put-pokoritelya.ru/rss.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261023-support">
+<link rel="stylesheet" href="assets/fonts/site-fonts.css?v=20261212">
+<link rel="stylesheet" href="assets/site.css?v=20261212-nav">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastSeries","name":"Путь покорителя","url":"https://put-pokoritelya.ru/","description":"Интервью с учёными, ректорами, инженерами и основателями технологических компаний. Подкаст и книга о науке, образовании, искусственном интеллекте и людях, которые строят будущее.","webFeed":"https://put-pokoritelya.ru/rss.xml","creator":{"@type":"Person","@id":"https://put-pokoritelya.ru/aleksandr-ermolchev/#person","name":"Александр Ермольчев","url":"https://put-pokoritelya.ru/aleksandr-ermolchev/"},"author":{"@id":"https://put-pokoritelya.ru/aleksandr-ermolchev/#person"}}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -39,7 +37,7 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/111842396" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<link rel="stylesheet" href="assets/home-studio.css?v=20261211-round-scroll">
+<link rel="stylesheet" href="assets/home-studio.css?v=20261212-audit">
 </head>
 <body>
 <a class="skip" href="#main">К основному содержанию</a>
@@ -64,6 +62,13 @@
   <div class="wrap">
     <div class="studio-intro">
       <p>Разговоры с людьми, которые развивают науку, образование и технологии в России.</p>
+      <div class="studio-actions">
+        <a class="studio-watch" href="vypuski/aleksey-savvateev/#novyy-vypusk">Смотреть новый выпуск <span aria-hidden="true">→</span></a>
+        <a href="https://vkvideo.ru/video-932_456240982">VK Видео</a>
+        <a href="https://rutube.ru/video/d8400b18ad5438b98d3f582b18827189/">RUTUBE</a>
+        <a href="https://t.me/put_pokoritelya">Telegram</a>
+      </div>
+      <p class="studio-host">Ведущий — <a href="aleksandr-ermolchev/">Александр Ермольчев</a></p>
     </div>
     <div class="studio-layout">
       <div class="studio-film">
@@ -81,59 +86,59 @@
         <h2 id="studio-shelf-title">Последние выпуски</h2>
         <ul class="studio-list" id="studio-episodes">
           <li><a href="vypuski/aleksey-savvateev/#novyy-vypusk">
-            <img src="assets/photo/aleksey-savvateev-s3.png" alt="" width="1920" height="1080">
+            <img src="assets/cards/studio/aleksey-savvateev-s3-160.webp" srcset="assets/cards/studio/aleksey-savvateev-s3-160.webp 160w, assets/cards/studio/aleksey-savvateev-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90">
             <span><small>Алексей Савватеев</small><strong>Зачем школе цифровой детокс?</strong></span>
           </a></li>
           <li><a href="vypuski/ayrat-bagautdinov/">
-            <img src="assets/photo/ayrat-bagautdinov-s3.jpg" alt="" width="1920" height="1080">
+            <img src="assets/cards/studio/ayrat-bagautdinov-s3-160.webp" srcset="assets/cards/studio/ayrat-bagautdinov-s3-160.webp 160w, assets/cards/studio/ayrat-bagautdinov-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90">
             <span><small>Айрат Багаутдинов</small><strong>Почему мы не знаем имён инженеров?</strong></span>
           </a></li>
           <li><a href="vypuski/ilya-osokin/">
-            <img src="assets/photo/ilya-osokin-s3.png" alt="" width="1920" height="1080">
+            <img src="assets/cards/studio/ilya-osokin-s3-160.webp" srcset="assets/cards/studio/ilya-osokin-s3-160.webp 160w, assets/cards/studio/ilya-osokin-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90">
             <span><small>Илья Осокин</small><strong>Что тормозит робототехнику в России?</strong></span>
           </a></li>
           <li><a href="vypuski/ekaterina-filippova/">
-            <img src="assets/photo/ekaterina-filippova-s3.jpg" alt="" width="1920" height="1080">
+            <img src="assets/cards/studio/ekaterina-filippova-s3-160.webp" srcset="assets/cards/studio/ekaterina-filippova-s3-160.webp 160w, assets/cards/studio/ekaterina-filippova-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90">
             <span><small>Екатерина Филиппова</small><strong>Откуда во Вселенной взялись все элементы?</strong></span>
           </a></li>
           <li hidden><a href="vypuski/aleksandr-pushnoy/">
-            <img src="assets/photo/aleksandr-pushnoy-s3.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/aleksandr-pushnoy-s3-160.webp" srcset="assets/cards/studio/aleksandr-pushnoy-s3-160.webp 160w, assets/cards/studio/aleksandr-pushnoy-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Александр Пушной</small><strong>Мир интереснее, чем вам кажется</strong></span>
           </a></li>
           <li hidden><a href="vypuski/anna-stepanova/">
-            <img src="assets/photo/anna-stepanova-s3.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/anna-stepanova-s3-160.webp" srcset="assets/cards/studio/anna-stepanova-s3-160.webp 160w, assets/cards/studio/anna-stepanova-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Анна Степанова</small><strong>ИИ не заменит учителя</strong></span>
           </a></li>
           <li hidden><a href="vypuski/vladimir-voloshin/">
-            <img src="assets/photo/vladimir-voloshin-s3.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/vladimir-voloshin-s3-160.webp" srcset="assets/cards/studio/vladimir-voloshin-s3-160.webp 160w, assets/cards/studio/vladimir-voloshin-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Владимир Волошин</small><strong>Что объединяет спорт, науку и бизнес?</strong></span>
           </a></li>
           <li hidden><a href="vypuski/aleksey-egorov/">
-            <img src="assets/photo/aleksey-egorov-s3.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/aleksey-egorov-s3-160.webp" srcset="assets/cards/studio/aleksey-egorov-s3-160.webp 160w, assets/cards/studio/aleksey-egorov-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Алексей Егоров</small><strong>Науку нужно увидеть своими глазами</strong></span>
           </a></li>
           <li hidden><a href="vypuski/sergey-polischuk/">
-            <img src="assets/photo/sergey-polischuk-s3.png" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/sergey-polischuk-s3-160.webp" srcset="assets/cards/studio/sergey-polischuk-s3-160.webp 160w, assets/cards/studio/sergey-polischuk-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Сергей Полищук</small><strong>Космос ближе, чем кажется</strong></span>
           </a></li>
           <li hidden><a href="vypuski/alina-osmakova/">
-            <img src="assets/photo/alina-osmakova-s3.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/alina-osmakova-s3-160.webp" srcset="assets/cards/studio/alina-osmakova-s3-160.webp 160w, assets/cards/studio/alina-osmakova-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Алина Осьмакова</small><strong>Биотехнологии меняют мир. Мы готовы?</strong></span>
           </a></li>
           <li hidden><a href="vypuski/dmitriy-livanov/">
-            <img src="assets/photo/dmitriy-livanov-latest.png" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/dmitriy-livanov-latest-160.webp" srcset="assets/cards/studio/dmitriy-livanov-latest-160.webp 160w, assets/cards/studio/dmitriy-livanov-latest-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Дмитрий Ливанов</small><strong>Как не разучиться думать?</strong></span>
           </a></li>
           <li hidden><a href="vypuski/elena-mironenko/">
-            <img src="assets/photo/elena-mironenko-latest.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/elena-mironenko-latest-160.webp" srcset="assets/cards/studio/elena-mironenko-latest-160.webp 160w, assets/cards/studio/elena-mironenko-latest-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Елена Мироненко</small><strong>Музей — это место, где рождается будущее</strong></span>
           </a></li>
           <li hidden><a href="vypuski/aleksandr-gasnikov/#novyy-vypusk">
-            <img src="assets/photo/aleksandr-gasnikov-s3.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/aleksandr-gasnikov-s3-160.webp" srcset="assets/cards/studio/aleksandr-gasnikov-s3-160.webp 160w, assets/cards/studio/aleksandr-gasnikov-s3-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Александр Гасников</small><strong>Наукой можно заразить</strong></span>
           </a></li>
           <li hidden><a href="vypuski/sergey-samoylenko/">
-            <img src="assets/photo/sergey-samoylenko.jpg" alt="" width="1920" height="1080" loading="lazy">
+            <img src="assets/cards/studio/sergey-samoylenko-160.webp" srcset="assets/cards/studio/sergey-samoylenko-160.webp 160w, assets/cards/studio/sergey-samoylenko-320.webp 320w" sizes="(max-width: 760px) 108px, (min-width: 1268px) 128px, 10.1vw" alt="" width="160" height="90" loading="lazy">
             <span><small>Сергей Самойленко</small><strong>Узнать, чтобы увидеть</strong></span>
           </a></li>
         </ul>
@@ -168,41 +173,22 @@
     <div><p class="rubric">Кто был в студии</p><h2>Герои проекта</h2></div>
     <a class="link-more" href="geroi/">Все герои →</a>
   </div>
-  <ul class="guests"><li class="gu"><a href="vypuski/olga-petrova/"><span class="av"><img src="assets/photo/olga-petrova.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Ольга Петрова</b><i>Заместитель министра науки и высшего образования РФ</i></a></li><li class="gu"><a href="vypuski/rifkat-minnihanov/"><span class="av"><img src="assets/photo/rifkat-minnihanov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Рифкат Минниханов</b><i>Президент Академии наук Республики Татарстан</i></a></li><li class="gu"><a href="vypuski/eduard-sheremettsev/">
+  <ul class="guests home-guests"><li class="gu"><a href="vypuski/olga-petrova/"><span class="av"><img src="assets/photo/olga-petrova.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Ольга Петрова</b><i>Заместитель министра науки и высшего образования РФ</i></a></li>
+<li class="gu"><a href="vypuski/rifkat-minnihanov/"><span class="av"><img src="assets/photo/rifkat-minnihanov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Рифкат Минниханов</b><i>Президент Академии наук Республики Татарстан</i></a></li>
+<li class="gu"><a href="vypuski/eduard-sheremettsev/">
       <span class="av"><img src="assets/photo/eduard-sheremettsev.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Эдуард Шереметцев</b>
-      <i>Заместитель министра энергетики РФ</i></a></li><li class="gu"><a href="vypuski/konstantin-mihaylik/"><span class="av"><img src="assets/photo/konstantin-mihaylik.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Константин Михайлик</b><i>Заместитель министра строительства и ЖКХ РФ</i></a></li><li class="gu"><a href="vypuski/aleksandr-gasnikov/"><span class="av"><img src="assets/photo/aleksandr-gasnikov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Александр Гасников</b><i>Ректор Университета Иннополис</i></a></li><li class="gu"><a href="vypuski/aleksandr-kraynov/">
+      <i>Заместитель министра энергетики РФ</i></a></li>
+<li class="gu"><a href="vypuski/konstantin-mihaylik/"><span class="av"><img src="assets/photo/konstantin-mihaylik.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Константин Михайлик</b><i>Заместитель министра строительства и ЖКХ РФ</i></a></li>
+<li class="gu"><a href="vypuski/aleksandr-gasnikov/"><span class="av"><img src="assets/photo/aleksandr-gasnikov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Александр Гасников</b><i>Ректор Университета Иннополис</i></a></li>
+<li class="gu"><a href="vypuski/aleksandr-kraynov/">
       <span class="av"><img src="assets/photo/aleksandr-kraynov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Александр Крайнов</b>
-      <i>Директор по развитию технологий ИИ</i></a></li><li class="gu"><a href="vypuski/aleksandr-tormasov/">
+      <i>Директор по развитию технологий ИИ</i></a></li>
+<li class="gu"><a href="vypuski/aleksandr-tormasov/">
       <span class="av"><img src="assets/photo/aleksandr-tormasov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Александр Тормасов</b>
-      <i>Профессор МФТИ</i></a></li><li class="gu"><a href="vypuski/artem-oganov/">
+      <i>Профессор МФТИ</i></a></li>
+<li class="gu"><a href="vypuski/artem-oganov/">
       <span class="av"><img src="assets/photo/kv/artem-oganov.jpg?v=20260911-align" alt="" loading="lazy" width="300" height="300"></span><b>Артём Оганов</b>
-      <i>Кристаллограф</i></a></li><li class="gu"><a href="vypuski/aleksey-savvateev/"><span class="av"><img src="assets/photo/aleksey-savvateev.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Алексей Савватеев</b><i>Математик</i></a></li><li class="gu"><a href="vypuski/andrey-kuznetsov/">
-      <span class="av"><img src="assets/photo/andrey-kuznetsov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Андрей Кузнецов</b>
-      <i>Директор лаборатории FusionBrain</i></a></li><li class="gu"><a href="vypuski/nikolay-andreev/">
-      <span class="av"><img src="assets/photo/nikolay-andreev.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Николай Андреев</b>
-      <i>Математик</i></a></li><li class="gu"><a href="vypuski/aleksey-nikitin/">
-      <span class="av"><img src="assets/photo/aleksey-nikitin.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Алексей Никитин</b>
-      <i>Доцент кафедры общей математики ВМК МГУ</i></a></li><li class="gu"><a href="vypuski/ekaterina-solntseva/">
-      <span class="av"><img src="assets/photo/ekaterina-solntseva.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Екатерина Солнцева</b>
-      <i>Заместитель председателя правительства Нижегородской области</i></a></li><li class="gu"><a href="vypuski/dmitriy-schegolev/">
-      <span class="av"><img src="assets/photo/dmitriy-schegolev.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Дмитрий Щеголев</b>
-      <i>Ректор Нижегородского архитектурно-строительного университета</i></a></li><li class="gu"><a href="vypuski/yuriy-chehovich/">
-      <span class="av"><img src="assets/photo/kv/yuriy-chehovich.jpg?v=20260911-align" alt="" loading="lazy" width="300" height="300"></span><b>Юрий Чехович</b>
-      <i>Завлабораторией ИПУ РАН</i></a></li><li class="gu"><a href="vypuski/vladimir-maksimenko/">
-      <span class="av"><img src="assets/photo/vladimir-maksimenko.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Владимир Максименко</b>
-      <i>Профессор</i></a></li><li class="gu"><a href="vypuski/aleksandr-korotin/">
-      <span class="av"><img src="assets/photo/aleksandr-korotin.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Александр Коротин</b>
-      <i>Руководитель группы генеративного ИИ</i></a></li><li class="gu"><a href="vypuski/igor-petrov/">
-      <span class="av"><img src="assets/photo/igor-petrov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Игорь Петров</b>
-      <i>Доктор физико-математических наук</i></a></li><li class="gu"><a href="vypuski/aleksandr-kvashnin/"><span class="av"><img src="assets/photo/aleksandr-kvashnin.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Александр Квашнин</b><i>Профессор</i></a></li><li class="gu"><a href="vypuski/nikolay-hohlov/">
-      <span class="av"><img src="assets/photo/nikolay-hohlov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Николай Хохлов</b>
-      <i>Доктор физико-математических наук</i></a></li><li class="gu"><a href="vypuski/vasiliy-golubev/">
-      <span class="av"><img src="assets/photo/vasiliy-golubev.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Василий Голубев</b>
-      <i>Профессор МФТИ</i></a></li><li class="gu"><a href="vypuski/mark-ivanov/">
-      <span class="av"><img src="assets/photo/mark-ivanov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Марк Иванов</b>
-      <i>Ведущий научный сотрудник ФИЦ химической физики РАН</i></a></li><li class="gu"><a href="vypuski/nikolay-smirnov/">
-      <span class="av"><img src="assets/photo/nikolay-smirnov.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Николай Смирнов</b>
-      <i>Директор центра развития промышленной робототехники</i></a></li><li class="gu"><a href="vypuski/ruslan-shagaleev/"><span class="av"><img src="assets/photo/ruslan-shagaleev.jpg" alt="" loading="lazy" width="300" height="300"></span><b>Руслан Шагалеев</b><i>Заместитель председателя правления фонда «Сколково»</i></a></li></ul>
+      <i>Кристаллограф</i></a></li></ul>
 </div></section>
 
 <section class="band" id="zachem"><div class="wrap">
@@ -260,7 +246,7 @@
       и пересказа. Из часовой беседы остаётся главное: как человек пришёл
       к своему делу, что понял по дороге и что советует тем, кто идёт следом.</p>
     <div class="progress"><i style="width:50%"></i></div>
-    <p class="progress-label">Готовы 44 глав — первые 2 части из 4</p>
+    <p class="progress-label">Готовы 44 главы — первые 2 части из 4</p>
     <p class="mail-alt">Подпишитесь, чтобы не пропустить выход книги: анонсы и открытые главы выходят там же, где живёт проект</p><p class="mail-alt"><a class="btn btn-primary" href="https://t.me/put_pokoritelya" rel="noopener">Подписаться на канал</a></p>
     <p style="margin-top:20px"><a class="link-more" href="kniga/">Оглавление и открытые главы →</a></p>
   </div>
@@ -268,7 +254,7 @@
 
 <section class="band"><div class="wrap">
   <div class="sec-head"><div><p class="rubric">Из глав книги</p><h2>Возьми с собой</h2></div></div>
-  <ul class="takeaways" data-reveal>
+  <ul class="takeaways home-takeaways" data-reveal>
     <li><b>01</b><p><a href="kniga/olga-petrova/" style="text-decoration:none">Учись признавать, что чего-то не знаешь: это начало роста.</a></p></li><li><b>02</b><p><a href="kniga/rifkat-minnihanov/" style="text-decoration:none">Строй вокруг себя систему: наставники, команда, знания, режим, заказчик, результат.</a></p></li><li><b>03</b><p><a href="kniga/ekaterina-solntseva/" style="text-decoration:none">Не отдавай ИИ самый важный этап — собственное понимание задачи.</a></p></li><li><b>04</b><p><a href="kniga/aleksandr-gasnikov/" style="text-decoration:none">Найди область, в которую ты готов влюбиться по-настоящему.</a></p></li><li><b>05</b><p><a href="kniga/aleksey-savvateev/" style="text-decoration:none">Проверяй своё понимание просто: можешь ли ты объяснить сложное другому человеку без страха и тумана.</a></p></li>
   </ul>
 </div></section>
@@ -278,7 +264,7 @@
     <div><p class="rubric">Наука в действии</p><h2>Научные проекты наших героев</h2>
       <p class="sec-lede">Исследования, открытия и технологии героев «Пути&nbsp;покорителя» —
         от фундаментальных идей до решений, меняющих жизнь.</p></div>
-    <a class="link-more" href="vypuski/">Все выпуски →</a>
+    <a class="link-more" href="geroi/">Все герои →</a>
   </div>
   <ol class="works"><li>
       <figure><canvas data-fig="lattice3d" aria-hidden="true"></canvas></figure>
@@ -286,73 +272,86 @@
       <h3>Алгоритм USPEX</h3>
       <p>Метод предсказания кристаллических структур: по составу вещества алгоритм находит устойчивую решётку, которую раньше искали экспериментом. Им пользуются исследователи по всему миру.</p>
       <a href="vypuski/artem-oganov/">Артём Оганов →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="cycloid" aria-hidden="true"></canvas></figure>
       <span class="d-area">Популяризация математики</span>
       <h3>«Математические этюды»</h3>
       <p>Фильмы и модели, объясняющие математику наглядно. За проект — премия Лилавати Международного математического союза, золотая медаль РАН и премия Президента России.</p>
       <a href="vypuski/nikolay-andreev/">Николай Андреев →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="containers" aria-hidden="true"></canvas></figure>
       <span class="d-area">Системное программирование</span>
       <h3>Первая в мире контейнерная виртуализация</h3>
       <p>Участвовал в разработке системы, с которой началась технология контейнеров, — сегодня на ней держится облачная индустрия. Автор более ста шестидесяти патентов.</p>
       <a href="vypuski/aleksandr-tormasov/">Александр Тормасов →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="matching" aria-hidden="true"></canvas></figure>
       <span class="d-area">Анализ текстов</span>
       <h3>Система «Антиплагиат»</h3>
       <p>Обнаружение заимствований в научных работах: от простого совпадения строк до перефразированных и переведённых фрагментов. Через систему проходят диссертации и статьи всей страны.</p>
       <a href="vypuski/yuriy-chehovich/">Юрий Чехович →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="bci" aria-hidden="true"></canvas></figure>
       <span class="d-area">Нейронауки</span>
       <h3>Интерфейсы «мозг — компьютер»</h3>
       <p>Инвазивные и неинвазивные интерфейсы для наблюдения за нормальной и патологической активностью мозга. Премия Президента России в области науки и инноваций для молодых учёных.</p>
       <a href="vypuski/vladimir-maksimenko/">Владимир Максименко →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="oscill" aria-hidden="true"></canvas></figure>
       <span class="d-area">Теория управления</span>
       <h3>Теория скрытых колебаний</h3>
       <p>Режимы, которые не найти, стартовав из очевидной точки, — и именно они обрушивают системы, считавшиеся устойчивыми. За цикл работ — премия имени А. А. Андронова РАН и звание Highly Cited Researcher.</p>
       <a href="vypuski/nikolay-kuznetsov/">Николай Кузнецов →</a>
-    </li><li>
+    </li></ol>
+  <details class="home-more"><summary>Ещё проекты героев</summary>
+    <ol class="works" start="7"><li>
       <figure><canvas data-fig="descent" aria-hidden="true"></canvas></figure>
       <span class="d-area">Оптимизация</span>
       <h3>Численные методы и транспортные потоки</h3>
       <p>Теория и алгоритмы оптимизации, на которых стоит обучение моделей, и математические модели транспортных потоков города. Более двухсот статей и семь книг.</p>
       <a href="vypuski/aleksandr-gasnikov/">Александр Гасников →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="vision" aria-hidden="true"></canvas></figure>
       <span class="d-area">Искусственный интеллект</span>
       <h3>Компьютерное зрение в Яндексе</h3>
       <p>Девять лет руководил разработкой продуктов компьютерного зрения, сейчас отвечает за развитие технологий искусственного интеллекта. Начинал с алгоритмов сжатия аудио и видео.</p>
       <a href="vypuski/aleksandr-kraynov/">Александр Крайнов →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="seismic" aria-hidden="true"></canvas></figure>
       <span class="d-area">Вычислительная геофизика</span>
       <h3>Численные методы сейсморазведки</h3>
       <p>Алгоритмы для прямых и обратных задач сейсморазведки и расчёта сейсмостойкости сооружений. Премия Elsevier Research Excellence Award Russia как самому цитируемому молодому автору в компьютерных науках.</p>
       <a href="vypuski/vasiliy-golubev/">Василий Голубев →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="transport" aria-hidden="true"></canvas></figure>
       <span class="d-area">Генеративный ИИ</span>
       <h3>Оптимальный транспорт в генеративных моделях</h3>
       <p>Цикл алгоритмов, где синтез изображений и перенос между доменами ставятся как задача оптимального транспорта: ищется самый дешёвый способ превратить одно распределение данных в другое. За эту работу — Научная премия Сбера.</p>
       <a href="vypuski/aleksandr-korotin/">Александр Коротин →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="layers" aria-hidden="true"></canvas></figure>
       <span class="d-area">Мультимодальные модели</span>
       <h3>Kandinsky</h3>
       <p>Одна из первых открытых российских моделей, которая рисует изображение и видео по текстовому описанию. Более ста пятидесяти работ по компьютерному зрению и мультимодальности, дважды стипендиат Президента России для молодых учёных.</p>
       <a href="vypuski/andrey-kuznetsov/">Андрей Кузнецов →</a>
-    </li><li>
+    </li>
+<li>
       <figure><canvas data-fig="twin" aria-hidden="true"></canvas></figure>
       <span class="d-area">Персонализированная медицина</span>
       <h3>Цифровой двойник пациента</h3>
       <p>Институт персонализированной кардиологии собирает измерения одного человека в модель, которая просчитывает его риски и подбирает лечение под него, а не под усреднённого больного. 196 научных работ, шесть книг и четырнадцать патентов на изобретения.</p>
       <a href="vypuski/filipp-kopylov/">Филипп Копылов →</a>
     </li></ol>
+  </details>
 </div></section>
 
 <section id="geroi"><div class="wrap">
@@ -410,7 +409,7 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="logo">Путь покорителя</div>
-    <div class="pl"><a href="kak-my-rabotaem/">Как мы работаем</a><a href="privacy/">Конфиденциальность</a><a href="https://vkvideo.ru/playlist/-229636815_1" rel="noopener">VK Video</a><a href="https://vk.com/public229636815" rel="noopener">Сообщество VK</a><a href="https://t.me/put_pokoritelya" rel="noopener">Telegram</a></div>
+    <div class="pl"><a href="kak-my-rabotaem/">Как мы работаем</a><a href="privacy/">Конфиденциальность</a><a href="https://vkvideo.ru/playlist/-229636815_1" rel="noopener">VK Video</a><a href="https://vk.com/public229636815" rel="noopener">Сообщество VK</a><a href="https://t.me/ermolchevaleksandr" rel="noopener">Связаться с ведущим</a><a href="https://t.me/put_pokoritelya" rel="noopener">Telegram</a></div>
   </div>
   <div class="wrap support"><span class="support-l">При поддержке</span><a href="https://mipt.ru" rel="noopener" target="_blank" aria-label="МФТИ"><img src="/assets/partners/mipt.png" alt="МФТИ" width="283" height="86" loading="lazy"></a><a href="https://innopolis.university/" rel="noopener" target="_blank" aria-label="Университет Иннополис"><img src="/assets/partners/innopolis.svg" alt="Университет Иннополис" width="1146" height="350" loading="lazy"></a></div>
   <div class="wrap colophon">

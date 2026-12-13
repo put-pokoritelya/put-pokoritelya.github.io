@@ -8,3 +8,17 @@
 .episode-guide-footer h2 { font: 600 14px var(--sans); }
 .episode-guide-footer ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
 .episode-guide-footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+
+.moments {padding-block:14px; border-bottom:1px solid var(--rule)}
+.moments summary {cursor:pointer;font-weight:600;line-height:1.55;padding:12px 0}
+.moments summary span {font:500 13px "IBM Plex Mono",monospace;color:var(--ink-muted);margin-left:10px;white-space:nowrap}
+.moment-list,.moments form:not([hidden]) {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;align-items:center}
+.moment-list a,.moments input,.moments button {box-sizing:border-box;min-height:44px;border:1px solid var(--rule);padding:11px 14px;background:var(--paper);color:var(--ink);font:500 14px/20px "IBM Plex Mono",monospace;text-decoration:none}
+.moments input {width:6.7em;margin-left:6px;font-size:16px}
+.moments button,.moment-list a:hover,.moment-list a[aria-current] {background:#164690;color:white;cursor:pointer}
+.moments label,.moment-share {font-size:15px}
+.moment-share a {display:inline-block;padding:12px 4px}
+.ep-hero .yt button[hidden] {display:none}
+#pervyy-vypusk {scroll-margin-top:80px}
+@media(max-width:480px){.moments summary span{display:block;margin:4px 0 0 18px}.moments label{display:flex;align-items:center}.moments form:not([hidden]){gap:10px}}
+.moment-list a,.moments summary,.moments button {scroll-margin-block:96px 16px}

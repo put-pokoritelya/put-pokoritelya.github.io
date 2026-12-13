@@ -50,8 +50,7 @@ def main():
     index = json.loads(read("poisk/index.json"))
     previous = {r["u"]: r for r in index if r["k"] == "выпуск"}
     others = [r for r in index if r["k"] != "выпуск"]
-    shelf = field(read("index.html"), r'<ul class="studio-list"[^>]*>(.*?)</ul>')
-    titles = dict(re.findall(r'<a href="([^"]+)">[^<]*<img[^>]+>\s*<span><small>[^<]+</small><strong>([^<]+)</strong>', shelf))
+    titles = {}
     episodes = {}
     durations = {}
     organizations = Counter()
@@ -80,6 +79,9 @@ def main():
         card = re.sub(r'(<li class="card")(?: data-season="\d+")?', rf'\1 data-season="{season}"', card)
         name = field(card, '<h3>(.*?)</h3>')
         role = field(card, '<span class="role">(.*?)</span>') if 'class="role"' in card else ""
+        # The catalog feeds both the search index and the homepage.
+        if 'data-title="' in card:
+            titles[url] = field(card, 'data-title="([^"]+)"')
         old = previous.get(url, {})
         if not old and url.endswith("/sezon-1/"):
             old = previous.get(url[:-len("sezon-1/")], {})
@@ -91,13 +93,11 @@ def main():
                 extra = (extra + " " + term).strip()
         episodes[url] = dict(t=title, s=" · ".join(filter(None, (number, role))),
                              u=url, k="выпуск", x=extra)
-        attr = html.escape(titles.get(url, ""), quote=True)
-        return re.sub(r'(data-search="[^"]*")(?: data-title="[^"]*")?',
-                      lambda m: m[1] + (f' data-title="{attr}"' if attr else ''), card)
+        return card
 
     catalog, n = re.subn(r'<li class="card".*?</li>', update_card, read("vypuski/index.html"), flags=re.S)
-    if not n or n != read("vypuski/index.html").count('<li class="card"') or not titles or len(titles) != shelf.count('<li') or set(titles) - episodes.keys():
-        raise ValueError("Check catalog markup and links from the homepage")
+    if not n or n != read("vypuski/index.html").count('<li class="card"') or not titles:
+        raise ValueError("Check catalog markup and featured episode titles")
     options = ['<option value="">Любая</option>']
     for org in sorted(organizations, key=lambda k: (-organizations[k], k)):
         label = html.escape(org)

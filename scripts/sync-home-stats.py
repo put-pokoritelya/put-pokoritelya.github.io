@@ -1,7 +1,9 @@
-"""Synchronize homepage counters with the public catalog, index and book."""
+"""Build the homepage selection and counts from published data. Default is read-only."""
 import argparse
+import html
 import re
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "index.html"
@@ -11,55 +13,112 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def list_items(source, tag, class_name):
-    opening = rf'<{tag} class="{class_name}"[^>]*>'
-    return re.findall(opening + rf"(.*?)</{tag}>", source, re.S)
+def counted(n, one, few, many):
+    if n < 1:
+        raise ValueError(f"Missing content for {one}")
+    form = many
+    if n % 100 not in range(11, 15):
+        if n % 10 == 1:
+            form = one
+        elif n % 10 in (2, 3, 4):
+            form = few
+    return f"{n} {form}"
+
+
+def build_stories(cards, heroes):
+    # The catalog is already in release order. Never silently omit a missing portrait.
+    current = [card for card in cards if 'data-season="3"' in card]
+    portraits = {}
+    for item in heroes:
+        url = urljoin("geroi/", re.search(r'<a href="([^"]+)"', item)[1]).partition('#')[0]
+        portrait = re.search(r'(\.\./assets/responsive/[^,"\s]+-128\.webp) 128w', item)
+        if portrait:
+            portraits[url] = urljoin("geroi/", portrait[1])
+    stories = []
+    seen = set()
+    for item in current:
+        url = urljoin("vypuski/", re.search(r'<a href="([^"]+)"', item)[1])
+        title = re.search(r'data-title="([^"]+)"', item)
+        if url in seen or not title or not url.startswith('vypuski/'):
+            raise ValueError(f"Check address and title for {url}")
+        seen.add(url)
+        title = html.escape(html.unescape(title[1]))
+        guest = re.search(r'<h3>([^<]+)</h3>', item)[1]
+        if not stories:
+            minutes = int(re.search(r'data-min="([1-9]\d*)"', item)[1])
+            stories.append(f'''<a class="studio-watch" href="{url}">
+        <span class="edition-label">Новый выпуск <span aria-hidden="true">/</span> Больше науки</span>
+        <strong>{title}</strong>
+        <span class="edition-meta"><b>Смотреть · {minutes} мин</b>{guest}</span>
+      </a>''')
+        else:
+            src = portraits.get(url.partition('#')[0])
+            if not src or not (ROOT / src).is_file():
+                raise ValueError(f"Check portrait for {guest}")
+            lazy = ' loading="lazy"' if len(stories) >= 4 else ''
+            stories.append(f'''<li><a href="{url}">
+            <img src="{src}" width="58" height="58" alt=""{lazy}>
+            <span><small>{guest}</small><strong>{title}</strong></span>
+          </a></li>''')
+    if len(stories) < 5:
+        raise ValueError("Check third season selection")
+    first = '\n          '.join(stories[1:4])
+    rest = '\n          '.join(stories[4:])
+    shelf = f'''<div class="studio-picks">
+        <h2 id="studio-shelf-title">Ещё в третьем сезоне</h2>
+        <ul class="studio-list" aria-labelledby="studio-shelf-title">
+          {first}
+        </ul>
+      </div>
+      <a class="studio-all" href="vypuski/">Все выпуски <span aria-hidden="true">→</span></a>
+      <details class="studio-more">
+        <summary><span>Ещё {counted(len(stories)-4, 'выпуск', 'выпуска', 'выпусков')}</span><span>Свернуть</span></summary>
+        <ul class="studio-list" aria-label="Другие выпуски третьего сезона">
+          {rest}
+        </ul>
+        <a class="studio-season-link" href="vypuski/?sezon=3">Третий сезон в каталоге →</a>
+      </details>'''
+    return stories[0], shelf
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Update the homepage")
     args = parser.parse_args()
-
-    episodes = list_items(read("vypuski/index.html"), "li", "card")
-    heroes = list_items(read("geroi/index.html"), "li", "gn")
-    platforms = re.findall(r'<button[^>]+data-plat="([^"]+)"', read("vypuski/index.html"))
-    chapter_lists = list_items(read("kniga/index.html"), "ul", "ch-list")
-    chapter_paths = [
-        slug
-        for contents in chapter_lists
-        for slug in re.findall(r'<li>\s*<a href="([a-z0-9-]+)/"', contents)
-    ]
-    quotes = list_items(read("citaty/index.html"), "li", "q-card")
-    takeaways = sum(
-        len(re.findall(r"<li\b", block))
-        for slug in chapter_paths
-        for block in list_items(read(f"kniga/{slug}/index.html"), "ul", "takeaways")
-    )
-
-    counts = {
-        "выпусков": len(episodes),
-        "героев": len(heroes),
-        "платформы": len(set(platforms)),
-        "главы книги": len(set(chapter_paths)),
-        "цитат в главах": len(quotes),
-        "тезисов «Возьми с собой»": takeaways,
+    cards = re.findall(r'<li class="card".*?</li>', read('vypuski/index.html'), re.S)
+    guests = re.findall(r'<li class="gn".*?</li>', read('geroi/index.html'), re.S)
+    chapters = set(re.findall(r'<li>\s*<a href="([a-z0-9-]+)/"', '\n'.join(
+        re.findall(r'<ul class="ch-list"[^>]*>(.*?)</ul>', read('kniga/index.html'), re.S))))
+    quotes = read("citaty/index.html").count('<li class="q-card"')
+    labels = {
+        'vypuski': counted(len(cards), 'выпуск', 'выпуска', 'выпусков'),
+        'geroi': counted(len(guests), 'герой', 'героя', 'героев'),
+        'kniga': counted(len(chapters), 'глава', 'главы', 'глав'),
+        'citaty': counted(quotes, 'цитата', 'цитаты', 'цитат'),
     }
-    page = HOME.read_text(encoding="utf-8")
+    totals = []
+    for path, label in labels.items():
+        n, noun = label.split()
+        if path == 'kniga':
+            noun += ' книги'
+        totals.append(f'<a href="{path}/"><b>{n}</b> {noun}</a>')
+    featured, season = build_stories(cards, guests)
+    page = read('index.html')
     updated = page
-    for label, count in counts.items():
-        if not count:
-            raise SystemExit(f"Empty source for {label}")
-        pattern = rf"(<dt>{re.escape(label)}</dt><dd>)\d+(</dd>)"
-        updated, matches = re.subn(pattern, rf"\g<1>{count}\2", updated)
-        if matches != 1:
-            raise SystemExit(f"Expected one counter for {label}, found {matches}")
-
-    if args.write:
-        HOME.write_text(updated, encoding="utf-8")
-    elif updated != page:
-        raise SystemExit("Homepage counters differ from catalog data. Run with --write.")
-    print(" · ".join(f"{count} {label}" for label, count in counts.items()))
+    for name, value in [('featured', featured), ('season', season), ('totals', '\n      '.join(totals))]:
+        marker = f'<!-- {name} -->'
+        end = f'<!-- /{name} -->'
+        if updated.count(marker) != 1 or updated.count(end) != 1:
+            raise ValueError(f'Check homepage section {name}')
+        updated = updated.split(marker)[0] + marker + '\n      ' + value + '\n      ' + end + updated.split(end)[1]
+    updated, n = re.subn(r'<span data-chapters>[^<]*</span>', f'<span data-chapters>{labels["kniga"]}</span>', updated)
+    if n != 1:
+        raise ValueError('Check chapter count')
+    if updated != page:
+        if not args.write:
+            raise SystemExit("Homepage differs from catalog data. Run with --write.")
+        HOME.write_text(updated, encoding='utf-8')
+    print(" · ".join(labels.values()))
 
 
 if __name__ == "__main__":

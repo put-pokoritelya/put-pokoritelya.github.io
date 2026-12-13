@@ -838,14 +838,18 @@ function searchText(value) {
   function setup(cv, draw) {
     var ctx = cv.getContext('2d'), W, H, t = 0, run = false;
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var group = cv.closest('details');
 
     function resize() {
+      if (group && !group.open) return;
       var dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (still) draw(ctx, W, H, 600);
+      // Изменение размера очищает canvas даже у остановленной за экраном схемы.
+      if (W && H) draw(ctx, W, H, still ? 600 : t);
     }
+    if (group) group.addEventListener('toggle', resize);
 
     function frame() {
       if (!run) return;
@@ -1563,7 +1567,7 @@ function searchText(value) {
 
   function placement(link) {
     if (link.closest('footer')) return 'footer';
-    if (link.closest('.studio-actions')) return 'hero';
+    if (link.closest('.studio-actions, .studio-watch')) return 'hero';
     if (link.closest('.studio-shelf')) return 'latest';
     if (link.closest('#gq-out')) return 'search';
     if (link.closest('#list')) return 'catalog';

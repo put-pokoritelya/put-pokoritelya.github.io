@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
 <link rel="alternate" type="application/rss+xml" title="Путь покорителя — выпуски" href="https://put-pokoritelya.ru/rss.xml">
 <link rel="stylesheet" href="../assets/fonts/site-fonts.css?v=20261212">
-<link rel="stylesheet" href="../assets/site.css?v=20261212-nav">
+<link rel="stylesheet" href="../assets/site.css?v=20261213-fixes">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -55,10 +55,20 @@
 <section><div class="wrap">
   <p class="rubric">Медиатека</p>
   <div class="sec-head"><div><h1>70 разговоров о будущем</h1></div></div>
-  <fieldset class="filters">
-  <legend class="filters-l">Поиск и тема</legend>
+  <div class="catalog-search">
   <label class="skip" for="q">Поиск по выпускам</label>
   <input class="search" id="q" type="search" placeholder="Поиск по имени, должности, теме…">
+  <button class="chip" id="filter-toggle" aria-controls="catalog-filters" aria-expanded="true" type="button" hidden>Фильтры и порядок</button>
+  </div>
+<div id="catalog-filters">
+<fieldset class="filters">
+  <legend class="filters-l">Сезон</legend>
+  <button class="chip" type="button" data-season="3" aria-pressed="false">Сезон 3</button>
+  <button class="chip" type="button" data-season="2" aria-pressed="false">Сезон 2</button>
+  <button class="chip" type="button" data-season="1" aria-pressed="false">Сезон 1</button>
+</fieldset>
+<fieldset class="filters">
+  <legend class="filters-l">Тема</legend>
   <button class="chip" type="button" data-topic="Наука" aria-pressed="false">Наука</button><button class="chip" type="button" data-topic="Среда" aria-pressed="false">Среда</button><button class="chip" type="button" data-topic="Дисциплина" aria-pressed="false">Дисциплина</button><button class="chip" type="button" data-topic="Ответственность" aria-pressed="false">Ответственность</button>
 </fieldset>
 <fieldset class="filters">
@@ -71,7 +81,37 @@
   <label class="sort-l" for="org">Организация</label>
   <select class="sort" id="org">
     <option value="">Любая</option>
-    <option value="Университет Иннополис">Университет Иннополис (21)</option><option value="МФТИ">МФТИ (13)</option><option value="РАН">РАН (10)</option><option value="Сбер">Сбер (6)</option><option value="МГУ">МГУ (5)</option><option value="ВШЭ">ВШЭ (3)</option><option value="Росатом">Росатом (3)</option><option value="Сколтех">Сколтех (3)</option><option value="AIRI">AIRI (2)</option><option value="ИПУ РАН">ИПУ РАН (2)</option><option value="Минобрнауки">Минобрнауки (2)</option><option value="Сеченовский университет">Сеченовский университет (2)</option><option value="Promobot">Promobot (1)</option><option value="SkyEng">SkyEng (1)</option><option value="VK">VK (1)</option><option value="АН Татарстана">АН Татарстана (1)</option><option value="ДВФУ">ДВФУ (1)</option><option value="КНИТУ-КАИ">КНИТУ-КАИ (1)</option><option value="МИАН">МИАН (1)</option><option value="МТС">МТС (1)</option><option value="Минстрой">Минстрой (1)</option><option value="Минэнерго">Минэнерго (1)</option><option value="ННГАСУ">ННГАСУ (1)</option><option value="Ростелеком">Ростелеком (1)</option><option value="Сколково">Сколково (1)</option><option value="УрФУ">УрФУ (1)</option><option value="ЦЭМИ">ЦЭМИ (1)</option><option value="Яндекс">Яндекс (1)</option>
+    <option value="Университет Иннополис">Университет Иннополис (22)</option>
+    <option value="МФТИ">МФТИ (17)</option>
+    <option value="РАН">РАН (13)</option>
+    <option value="Сбер">Сбер (6)</option>
+    <option value="МГУ">МГУ (5)</option>
+    <option value="Сколтех">Сколтех (4)</option>
+    <option value="ВШЭ">ВШЭ (3)</option>
+    <option value="Росатом">Росатом (3)</option>
+    <option value="AIRI">AIRI (2)</option>
+    <option value="ИПУ РАН">ИПУ РАН (2)</option>
+    <option value="Минобрнауки">Минобрнауки (2)</option>
+    <option value="Promobot">Promobot (1)</option>
+    <option value="SkyEng">SkyEng (1)</option>
+    <option value="VK">VK (1)</option>
+    <option value="АН Татарстана">АН Татарстана (1)</option>
+    <option value="Глазами инженера">Глазами инженера (1)</option>
+    <option value="ДВФУ">ДВФУ (1)</option>
+    <option value="КНИТУ-КАИ">КНИТУ-КАИ (1)</option>
+    <option value="МИАН">МИАН (1)</option>
+    <option value="МТС">МТС (1)</option>
+    <option value="Минстрой">Минстрой (1)</option>
+    <option value="Минэнерго">Минэнерго (1)</option>
+    <option value="Музей «АТОМ»">Музей «АТОМ» (1)</option>
+    <option value="НГУ">НГУ (1)</option>
+    <option value="ННГАСУ">ННГАСУ (1)</option>
+    <option value="Ростелеком">Ростелеком (1)</option>
+    <option value="Сеченовский университет">Сеченовский университет (1)</option>
+    <option value="Сколково">Сколково (1)</option>
+    <option value="УрФУ">УрФУ (1)</option>
+    <option value="ЦЭМИ">ЦЭМИ (1)</option>
+    <option value="Яндекс">Яндекс (1)</option>
   </select>
   <label class="sort-l" for="sort">Порядок</label>
   <select class="sort" id="sort">
@@ -80,76 +120,77 @@
     <option value="long">Сначала длинные</option>
   </select>
 </div>
+</div>
 <p class="count" id="count" role="status"></p>
   <h2 class="skip-h">Список выпусков</h2>
   <ul class="grid" id="list">
-<li class="card" data-date="2026-12-10" data-orgs="МФТИ|РАН" data-min="39" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="алексей савватеев цифровой детокс школа математика учитель смартфоны искусственный интеллект мфти"><a href="../vypuski/aleksey-savvateev/#novyy-vypusk"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/aleksey-savvateev-s3.png-400.webp 400w, ../assets/responsive/aleksey-savvateev-s3.png-640.webp 640w, ../assets/responsive/aleksey-savvateev-s3.png-960.webp 960w, ../assets/responsive/aleksey-savvateev-s3.png-1280.webp 1280w, ../assets/responsive/aleksey-savvateev-s3.png-1920.webp 1920w" src="../assets/photo/aleksey-savvateev-s3.png" alt="" loading="lazy" width="480" height="360"></span><span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 14</span><h3>Алексей Савватеев</h3><span class="role">Математик, член-корреспондент РАН</span><span class="tags"><span>10 декабря 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-12-09" data-orgs="Глазами инженера" data-min="59" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="айрат багаутдинов глазами инженера москва шухов архитектура история инженерия научный туризм наукограды наследие"><a href="ayrat-bagautdinov/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/ayrat-bagautdinov-s3.jpg-400.webp 400w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-640.webp 640w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-960.webp 960w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-1280.webp 1280w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-1920.webp 1920w" src="../assets/photo/ayrat-bagautdinov-s3.jpg" alt="" loading="lazy" width="480" height="360"></span><span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 13</span><h3>Айрат Багаутдинов</h3><span class="role">Историк инженерии, основатель «Глазами инженера»</span><span class="tags"><span>9 декабря 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-12-08" data-orgs="МФТИ|Сколтех" data-min="54" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="илья осокин мфти сколтех робототехника мегаминкс компьютерное зрение искусственный интеллект образование роботы"><a href="ilya-osokin/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/ilya-osokin-s3.png-400.webp 400w, ../assets/responsive/ilya-osokin-s3.png-640.webp 640w, ../assets/responsive/ilya-osokin-s3.png-960.webp 960w, ../assets/responsive/ilya-osokin-s3.png-1280.webp 1280w, ../assets/responsive/ilya-osokin-s3.png-1920.webp 1920w" src="../assets/photo/ilya-osokin-s3.png" alt="" loading="lazy" width="480" height="360"></span><span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 12</span><h3>Илья Осокин</h3><span class="role">Робототехник, руководитель магистратуры МФТИ</span><span class="tags"><span>8 декабря 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-12-07" data-orgs="РАН" data-min="64" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="екатерина филиппова сао ран астрономия астрофизика космос звёзды химические элементы бта ратан нижний архыз научно-популярный туризм">
+<li class="card" data-season="3" data-date="2026-12-10" data-orgs="МФТИ|РАН" data-min="39" data-seconds="2312" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="алексей савватеев цифровой детокс школа математика учитель смартфоны искусственный интеллект мфти" data-title="Зачем школе цифровой детокс?"><a href="../vypuski/aleksey-savvateev/#novyy-vypusk"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/aleksey-savvateev-s3.png-400.webp 400w, ../assets/responsive/aleksey-savvateev-s3.png-640.webp 640w, ../assets/responsive/aleksey-savvateev-s3.png-960.webp 960w, ../assets/responsive/aleksey-savvateev-s3.png-1280.webp 1280w, ../assets/responsive/aleksey-savvateev-s3.png-1920.webp 1920w" src="../assets/photo/aleksey-savvateev-s3.png" alt="" loading="lazy" width="480" height="360"></span><span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 14</span><h3>Алексей Савватеев</h3><span class="role">Математик, член-корреспондент РАН</span><span class="tags"><span>10 декабря 2026</span><span title="RUTUBE · 38:32">39 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-12-09" data-orgs="Глазами инженера" data-min="59" data-seconds="3567" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="айрат багаутдинов глазами инженера москва шухов архитектура история инженерия научный туризм наукограды наследие" data-title="Почему мы не знаем имён инженеров?"><a href="ayrat-bagautdinov/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/ayrat-bagautdinov-s3.jpg-400.webp 400w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-640.webp 640w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-960.webp 960w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-1280.webp 1280w, ../assets/responsive/ayrat-bagautdinov-s3.jpg-1920.webp 1920w" src="../assets/photo/ayrat-bagautdinov-s3.jpg" alt="" loading="lazy" width="480" height="360"></span><span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 13</span><h3>Айрат Багаутдинов</h3><span class="role">Историк инженерии, основатель «Глазами инженера»</span><span class="tags"><span>9 декабря 2026</span><span title="RUTUBE · 59:27">59 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-12-08" data-orgs="МФТИ|Сколтех" data-min="54" data-seconds="3236" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="илья осокин мфти сколтех робототехника мегаминкс компьютерное зрение искусственный интеллект образование роботы" data-title="Что тормозит робототехнику в России?"><a href="ilya-osokin/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/ilya-osokin-s3.png-400.webp 400w, ../assets/responsive/ilya-osokin-s3.png-640.webp 640w, ../assets/responsive/ilya-osokin-s3.png-960.webp 960w, ../assets/responsive/ilya-osokin-s3.png-1280.webp 1280w, ../assets/responsive/ilya-osokin-s3.png-1920.webp 1920w" src="../assets/photo/ilya-osokin-s3.png" alt="" loading="lazy" width="480" height="360"></span><span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 12</span><h3>Илья Осокин</h3><span class="role">Робототехник, руководитель магистратуры МФТИ</span><span class="tags"><span>8 декабря 2026</span><span title="RUTUBE · 53:56">54 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-12-07" data-orgs="РАН" data-min="64" data-seconds="3861" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="екатерина филиппова сао ран астрономия астрофизика космос звёзды химические элементы бта ратан нижний архыз научно-популярный туризм" data-title="Откуда во Вселенной взялись все элементы?">
 <a href="ekaterina-filippova/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/ekaterina-filippova-s3.jpg-400.webp 400w, ../assets/responsive/ekaterina-filippova-s3.jpg-640.webp 640w, ../assets/responsive/ekaterina-filippova-s3.jpg-960.webp 960w, ../assets/responsive/ekaterina-filippova-s3.jpg-1280.webp 1280w, ../assets/responsive/ekaterina-filippova-s3.jpg-1920.webp 1920w" src="../assets/photo/ekaterina-filippova-s3.jpg" alt="" loading="lazy" width="480" height="360"></span>
-<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 11</span><h3>Екатерина Филиппова</h3><span class="role">Заместитель директора САО РАН по внешним связям</span><span class="tags"><span>7 декабря 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-11-27" data-orgs="НГУ" data-min="55" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="александр пушной галилео физик музыкант телеведущий популяризатор науки нгу академгородок физика музыки искусственный интеллект наставники">
+<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 11</span><h3>Екатерина Филиппова</h3><span class="role">Заместитель директора САО РАН по внешним связям</span><span class="tags"><span>7 декабря 2026</span><span title="RUTUBE · 64:21">64 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-11-27" data-orgs="НГУ" data-min="55" data-seconds="3280" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="александр пушной галилео физик музыкант телеведущий популяризатор науки нгу академгородок физика музыки искусственный интеллект наставники" data-title="Мир интереснее, чем вам кажется">
 <a href="aleksandr-pushnoy/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/aleksandr-pushnoy-s3.jpg-400.webp 400w, ../assets/responsive/aleksandr-pushnoy-s3.jpg-640.webp 640w, ../assets/responsive/aleksandr-pushnoy-s3.jpg-960.webp 960w, ../assets/responsive/aleksandr-pushnoy-s3.jpg-1280.webp 1280w" src="../assets/photo/aleksandr-pushnoy-s3.jpg" alt="" loading="lazy" width="480" height="360"></span>
-<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 10</span><h3>Александр Пушной</h3><span class="role">Физик по образованию, музыкант, ведущий «Галилео»</span><span class="tags"><span>27 ноября 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-11-20" data-orgs="" data-min="61" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="анна степанова заместитель вице-президента по образовательным проектам vk искусственный интеллект в образовании, роль учителя, наставничество, партнёрство vk с вузами, олимпиады и научно-популярные путешествия.">
+<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 10</span><h3>Александр Пушной</h3><span class="role">Физик по образованию, музыкант, ведущий «Галилео»</span><span class="tags"><span>27 ноября 2026</span><span title="RUTUBE · 54:40">55 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-11-20" data-orgs="" data-min="62" data-seconds="3705" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="анна степанова заместитель вице-президента по образовательным проектам vk искусственный интеллект в образовании, роль учителя, наставничество, партнёрство vk с вузами, олимпиады и научно-популярные путешествия." data-title="ИИ не заменит учителя">
 <a href="anna-stepanova/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/anna-stepanova-s3.jpg-400.webp 400w, ../assets/responsive/anna-stepanova-s3.jpg-640.webp 640w, ../assets/responsive/anna-stepanova-s3.jpg-960.webp 960w, ../assets/responsive/anna-stepanova-s3.jpg-1280.webp 1280w" src="../assets/photo/anna-stepanova-s3.jpg" alt="" loading="lazy" width="480" height="360"></span>
-<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 09</span><h3>Анна Степанова</h3><span class="role">Заместитель вице-президента по образовательным проектам VK</span><span class="tags"><span>20 ноября 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-11-20" data-orgs="" data-min="56" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="владимир волошин предприниматель, сооснователь ironstar и rosa run спортивные сообщества, наставничество, нейтринная лаборатория в приэльбрусье, промышленный туризм и сотрудничество учёных с предпринимателями.">
+<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 09</span><h3>Анна Степанова</h3><span class="role">Заместитель вице-президента по образовательным проектам VK</span><span class="tags"><span>20 ноября 2026</span><span title="RUTUBE · 61:45">62 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-11-20" data-orgs="" data-min="56" data-seconds="3372" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="владимир волошин предприниматель, сооснователь ironstar и rosa run спортивные сообщества, наставничество, нейтринная лаборатория в приэльбрусье, промышленный туризм и сотрудничество учёных с предпринимателями." data-title="Что объединяет спорт, науку и бизнес?">
 <a href="vladimir-voloshin/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/vladimir-voloshin-s3.jpg-400.webp 400w, ../assets/responsive/vladimir-voloshin-s3.jpg-640.webp 640w, ../assets/responsive/vladimir-voloshin-s3.jpg-960.webp 960w, ../assets/responsive/vladimir-voloshin-s3.jpg-1280.webp 1280w" src="../assets/photo/vladimir-voloshin-s3.jpg" alt="" loading="lazy" width="480" height="360"></span>
-<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 08</span><h3>Владимир Волошин</h3><span class="role">Предприниматель, сооснователь IRONSTAR и ROSA RUN</span><span class="tags"><span>20 ноября 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-11-14" data-orgs="" data-min="55" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="алексей егоров наука журналист телеведущий научпоп научный туризм своими глазами">
+<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 08</span><h3>Владимир Волошин</h3><span class="role">Предприниматель, сооснователь IRONSTAR и ROSA RUN</span><span class="tags"><span>20 ноября 2026</span><span title="RUTUBE · 56:12">56 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-11-14" data-orgs="" data-min="55" data-seconds="3323" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="алексей егоров наука журналист телеведущий научпоп научный туризм своими глазами" data-title="Науку нужно увидеть своими глазами">
 <a href="aleksey-egorov/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/aleksey-egorov-s3.jpg-400.webp 400w, ../assets/responsive/aleksey-egorov-s3.jpg-640.webp 640w, ../assets/responsive/aleksey-egorov-s3.jpg-960.webp 960w, ../assets/responsive/aleksey-egorov-s3.jpg-1280.webp 1280w, ../assets/responsive/aleksey-egorov-s3.jpg-1920.webp 1920w" src="../assets/photo/aleksey-egorov-s3.jpg" alt="" loading="lazy" width="480" height="360"></span>
-<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 07</span><h3>Алексей Егоров</h3><span class="role">Журналист, ведущий телеканала «Наука»</span><span class="tags"><span>14 ноября 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-11-13" data-orgs="" data-min="55" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="сергей полищук космос астрономия телескоп пермь психология научный туризм">
+<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 07</span><h3>Алексей Егоров</h3><span class="role">Журналист, ведущий телеканала «Наука»</span><span class="tags"><span>14 ноября 2026</span><span title="RUTUBE · 55:23">55 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-11-13" data-orgs="" data-min="55" data-seconds="3297" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="сергей полищук космос астрономия телескоп пермь психология научный туризм" data-title="Космос ближе, чем кажется">
 <a href="sergey-polischuk/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/sergey-polischuk-s3.png-400.webp 400w, ../assets/responsive/sergey-polischuk-s3.png-640.webp 640w, ../assets/responsive/sergey-polischuk-s3.png-960.webp 960w, ../assets/responsive/sergey-polischuk-s3.png-1280.webp 1280w, ../assets/responsive/sergey-polischuk-s3.png-1920.webp 1920w" src="../assets/photo/sergey-polischuk-s3.png" alt="" loading="lazy" width="480" height="360"></span>
-<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 06</span><h3>Сергей Полищук</h3><span class="role">Руководитель астрономического клуба «Телескоп»</span><span class="tags"><span>13 ноября 2026</span><span>Наука</span></span></span></a></li>
-<li class="card" data-date="2026-11-10" data-orgs="РАН" data-min="57" data-topics="Наука" data-plats="vk,rutube"
-    data-book="0" data-search="алина осьмакова биотехнологии биоэкономика фиц ран биотех вднх больше науки">
+<span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 06</span><h3>Сергей Полищук</h3><span class="role">Руководитель астрономического клуба «Телескоп»</span><span class="tags"><span>13 ноября 2026</span><span title="RUTUBE · 54:57">55 мин</span><span>Наука</span></span></span></a></li>
+<li class="card" data-season="3" data-date="2026-11-10" data-orgs="РАН" data-min="57" data-seconds="3415" data-topics="Наука" data-plats="vk,rutube"
+    data-book="0" data-search="алина осьмакова биотехнологии биоэкономика фиц ран биотех вднх больше науки" data-title="Биотехнологии меняют мир. Мы готовы?">
   <a href="../vypuski/alina-osmakova/">
     <span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/alina-osmakova-s3.jpg-400.webp 400w, ../assets/responsive/alina-osmakova-s3.jpg-640.webp 640w, ../assets/responsive/alina-osmakova-s3.jpg-960.webp 960w, ../assets/responsive/alina-osmakova-s3.jpg-1280.webp 1280w, ../assets/responsive/alina-osmakova-s3.jpg-1920.webp 1920w" src="../assets/photo/alina-osmakova-s3.jpg" alt="" loading="lazy" width="480" height="360"></span>
     <span class="tx">
       <span class="no">СЕЗОН 3 · ВЫПУСК 05</span>
       <h3>Алина Осьмакова</h3>
       <span class="role">Заместитель директора ФИЦ биотехнологии РАН</span>
-      <span class="tags"><span>10 ноября 2026</span><span>Наука</span></span>
+      <span class="tags"><span>10 ноября 2026</span><span title="RUTUBE · 56:55">57 мин</span><span>Наука</span></span>
     </span>
   </a>
-</li><li class="card" data-date="2026-11-06" data-orgs="МФТИ" data-min="" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="дмитрий ливанов ректор мфти образование мышление школа университет">
+</li><li class="card" data-season="3" data-date="2026-11-06" data-orgs="МФТИ" data-min="54" data-seconds="3243" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="дмитрий ливанов ректор мфти образование мышление школа университет" data-title="Как не разучиться думать?">
   <a href="dmitriy-livanov/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/dmitriy-livanov-latest.png-400.webp 400w, ../assets/responsive/dmitriy-livanov-latest.png-640.webp 640w, ../assets/responsive/dmitriy-livanov-latest.png-960.webp 960w, ../assets/responsive/dmitriy-livanov-latest.png-1280.webp 1280w, ../assets/responsive/dmitriy-livanov-latest.png-1920.webp 1920w" src="../assets/photo/dmitriy-livanov-latest.png" alt="" loading="lazy" width="480" height="360"></span>
-    <span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 04</span><h3>Дмитрий Ливанов</h3><span class="role">Ректор МФТИ</span><span class="tags"><span>6 ноября 2026</span><span>Наука</span></span></span>
+    <span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 04</span><h3>Дмитрий Ливанов</h3><span class="role">Ректор МФТИ</span><span class="tags"><span>6 ноября 2026</span><span title="RUTUBE · 54:03">54 мин</span><span>Наука</span></span></span>
   </a>
 </li>
-<li class="card" data-date="2026-11-05" data-orgs="Музей «АТОМ»" data-min="" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="елена мироненко генеральный директор музея «атом» музей атомная отрасль наука просвещение">
+<li class="card" data-season="3" data-date="2026-11-05" data-orgs="Музей «АТОМ»" data-min="52" data-seconds="3132" data-topics="Наука" data-plats="vk,rutube" data-book="0" data-search="елена мироненко генеральный директор музея «атом» музей атомная отрасль наука просвещение" data-title="Музей — это место, где рождается будущее">
   <a href="elena-mironenko/"><span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/elena-mironenko-latest.jpg-400.webp 400w, ../assets/responsive/elena-mironenko-latest.jpg-640.webp 640w, ../assets/responsive/elena-mironenko-latest.jpg-960.webp 960w, ../assets/responsive/elena-mironenko-latest.jpg-1280.webp 1280w" src="../assets/photo/elena-mironenko-latest.jpg" alt="" loading="lazy" width="480" height="360"></span>
-    <span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 03</span><h3>Елена Мироненко</h3><span class="role">Генеральный директор музея «АТОМ»</span><span class="tags"><span>5 ноября 2026</span><span>Наука</span></span></span>
+    <span class="tx"><span class="no">СЕЗОН 3 · ВЫПУСК 03</span><h3>Елена Мироненко</h3><span class="role">Генеральный директор музея «АТОМ»</span><span class="tags"><span>5 ноября 2026</span><span title="RUTUBE · 52:12">52 мин</span><span>Наука</span></span></span>
   </a>
 </li>
-<li class="card" data-orgs="МФТИ|Университет Иннополис" data-min="0" data-date="2026-10-30" data-topics="Наука"
+<li class="card" data-season="3" data-orgs="МФТИ|Университет Иннополис" data-min="60" data-seconds="3579" data-date="2026-10-30" data-topics="Наука"
     data-plats="vk,rutube"
-    data-book="1" data-search="александр гасников ректор иннополис больше науки наука">
+    data-book="1" data-search="александр гасников ректор иннополис больше науки наука" data-title="Наукой можно заразить">
   <a href="../vypuski/aleksandr-gasnikov/#novyy-vypusk">
     <span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/aleksandr-gasnikov-s3.jpg-400.webp 400w, ../assets/responsive/aleksandr-gasnikov-s3.jpg-640.webp 640w, ../assets/responsive/aleksandr-gasnikov-s3.jpg-960.webp 960w, ../assets/photo/aleksandr-gasnikov-s3.jpg 1280w" src="../assets/photo/aleksandr-gasnikov-s3.jpg" alt="" loading="lazy" width="480" height="360"></span>
     <span class="tx">
       <span class="no">СЕЗОН 3 · ВЫПУСК 02</span>
       <h3>Александр Гасников</h3>
       <span class="role">Ректор Университета Иннополис</span>
-      <span class="tags"><span>30 октября 2026</span><span>Наука</span></span>
+      <span class="tags"><span>30 октября 2026</span><span title="RUTUBE · 59:39">60 мин</span><span>Наука</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="РАН" data-min="0" data-date="2026-10-26" data-topics="Наука"
+</li><li class="card" data-season="3" data-orgs="РАН" data-min="63" data-seconds="3773" data-date="2026-10-26" data-topics="Наука"
     data-plats="vk,rutube"
-    data-book="0" data-search="сергей самойленко вулканолог вулканариум камчатка больше науки мфти наука">
+    data-book="0" data-search="сергей самойленко вулканолог вулканариум камчатка больше науки мфти наука" data-title="Узнать, чтобы увидеть">
   <a href="../vypuski/sergey-samoylenko/">
     <span class="ph"><img sizes="auto, (max-width:760px) 100vw, (max-width:1100px) 50vw, 410px" srcset="../assets/responsive/sergey-samoylenko.jpg-400.webp 400w, ../assets/responsive/sergey-samoylenko.jpg-640.webp 640w, ../assets/responsive/sergey-samoylenko.jpg-960.webp 960w, ../assets/responsive/sergey-samoylenko.jpg-1280.webp 1280w, ../assets/responsive/sergey-samoylenko.jpg-1920.webp 1920w" src="../assets/photo/sergey-samoylenko.jpg" alt="" loading="lazy" width="480" height="360"></span>
     <span class="tx">
       <span class="no">СЕЗОН 3 · ВЫПУСК 01</span>
       <h3>Сергей Самойленко</h3>
       <span class="role">Вулканолог, основатель музея «Вулканариум»</span>
-      <span class="tags"><span>26 октября 2026</span><span>Наука</span></span>
+      <span class="tags"><span>26 октября 2026</span><span title="RUTUBE · 62:53">63 мин</span><span>Наука</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ|Университет Иннополис" data-min="50" data-date="2026-02-05" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="МФТИ|Университет Иннополис" data-min="50" data-seconds="3027" data-date="2026-02-05" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="александр тормасов профессор наука">
   <a href="../vypuski/aleksandr-tormasov/">
@@ -158,10 +199,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 20</span>
       <h3>Александр Тормасов</h3>
       <span class="role">Профессор</span>
-      <span class="tags"><span>5 февраля 2026</span><span>50 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>5 февраля 2026</span><span title="RUTUBE · 50:27">50 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="" data-min="53" data-date="2026-01-20" data-topics="Среда"
+</li><li class="card" data-season="2" data-orgs="" data-min="53" data-seconds="3186" data-date="2026-01-20" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="николай смирнов директор центра развития промышленной робототехники среда">
   <a href="../vypuski/nikolay-smirnov/">
@@ -170,10 +211,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 17</span>
       <h3>Николай Смирнов</h3>
       <span class="role">Директор центра развития промышленной робототехники</span>
-      <span class="tags"><span>20 января 2026</span><span>53 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>20 января 2026</span><span title="RUTUBE · 53:06">53 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="ИПУ РАН|МФТИ|РАН" data-min="41" data-date="2026-01-15" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="ИПУ РАН|МФТИ|РАН" data-min="41" data-seconds="2433" data-date="2026-01-15" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="юрий чехович завлабораторией ипу ран, основатель «думейт» наука">
   <a href="../vypuski/yuriy-chehovich/">
@@ -182,10 +223,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 16</span>
       <h3>Юрий Чехович</h3>
       <span class="role">Завлабораторией ИПУ РАН, основатель «Думейт»</span>
-      <span class="tags"><span>15 января 2026</span><span>41 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>15 января 2026</span><span title="RUTUBE · 40:33">41 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="РАН" data-min="35" data-date="2025-12-26" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="РАН" data-min="35" data-seconds="2072" data-date="2025-12-26" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="марк иванов ведущий научный сотрудник фиц химической физики ран наука">
   <a href="../vypuski/mark-ivanov/">
@@ -194,10 +235,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 14</span>
       <h3>Марк Иванов</h3>
       <span class="role">Ведущий научный сотрудник ФИЦ химической физики РАН</span>
-      <span class="tags"><span>26 декабря 2025</span><span>35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>26 декабря 2025</span><span title="RUTUBE · 34:32">35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="AIRI|Сбер|Сколтех|Университет Иннополис" data-min="47" data-date="2025-12-25" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="AIRI|Сбер|Сколтех|Университет Иннополис" data-min="47" data-seconds="2807" data-date="2025-12-25" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="александр коротин руководитель группы генеративного ии, сколтех и airi наука">
   <a href="../vypuski/aleksandr-korotin/">
@@ -206,10 +247,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 13</span>
       <h3>Александр Коротин</h3>
       <span class="role">Руководитель группы генеративного ИИ, Сколтех и AIRI</span>
-      <span class="tags"><span>25 декабря 2025</span><span>47 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>25 декабря 2025</span><span title="RUTUBE · 46:47">47 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МТС" data-min="32" data-date="2025-12-22" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="МТС" data-min="32" data-seconds="1908" data-date="2025-12-22" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="валентин малых руководитель фундаментальных исследований mws ai (мтс) наука">
   <a href="../vypuski/valentin-malyh/">
@@ -218,10 +259,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 12</span>
       <h3>Валентин Малых</h3>
       <span class="role">Руководитель фундаментальных исследований MWS AI (МТС)</span>
-      <span class="tags"><span>22 декабря 2025</span><span>32 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>22 декабря 2025</span><span title="RUTUBE · 31:48">32 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="" data-min="38" data-date="2025-12-12" data-topics="Среда"
+</li><li class="card" data-season="2" data-orgs="" data-min="38" data-seconds="2297" data-date="2025-12-12" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="елена александрова руководитель спецпрограмм мастерской «сенеж» среда">
   <a href="../vypuski/elena-aleksandrova/">
@@ -230,10 +271,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 15</span>
       <h3>Елена Александрова</h3>
       <span class="role">Руководитель спецпрограмм мастерской «Сенеж»</span>
-      <span class="tags"><span>12 декабря 2025</span><span>38 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>12 декабря 2025</span><span title="RUTUBE · 38:17">38 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="ИПУ РАН|МФТИ|РАН" data-min="34" data-date="2025-12-11" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="ИПУ РАН|МФТИ|РАН" data-min="34" data-seconds="2022" data-date="2025-12-11" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="андрей грабовой доцент мфти, старший научный сотрудник ипу ран наука">
   <a href="../vypuski/andrey-grabovoy/">
@@ -242,10 +283,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 18</span>
       <h3>Андрей Грабовой</h3>
       <span class="role">Доцент МФТИ, старший научный сотрудник ИПУ РАН</span>
-      <span class="tags"><span>11 декабря 2025</span><span>34 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>11 декабря 2025</span><span title="RUTUBE · 33:42">34 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ" data-min="53" data-date="2025-12-06" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="МФТИ" data-min="53" data-seconds="3190" data-date="2025-12-06" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="николай хохлов доктор физико-математических наук, преподаватель мфти наука">
   <a href="../vypuski/nikolay-hohlov/">
@@ -254,10 +295,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 06</span>
       <h3>Николай Хохлов</h3>
       <span class="role">Доктор физико-математических наук, преподаватель МФТИ</span>
-      <span class="tags"><span>6 декабря 2025</span><span>53 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>6 декабря 2025</span><span title="RUTUBE · 53:10">53 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ" data-min="37" data-date="2025-12-04" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="МФТИ" data-min="37" data-seconds="2247" data-date="2025-12-04" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="василий голубев профессор мфти, лаборатория вычислительной геофизики наука">
   <a href="../vypuski/vasiliy-golubev/">
@@ -266,10 +307,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 19</span>
       <h3>Василий Голубев</h3>
       <span class="role">Профессор МФТИ, лаборатория вычислительной геофизики</span>
-      <span class="tags"><span>4 декабря 2025</span><span>37 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>4 декабря 2025</span><span title="RUTUBE · 37:27">37 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МГУ|МФТИ" data-min="35" data-date="2025-12-04" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="МГУ|МФТИ" data-min="35" data-seconds="2121" data-date="2025-12-04" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="роланд хильдебранд ведущий научный сотрудник мфти, к.ф.-м.н. наука">
   <a href="../vypuski/roland-hildebrand/">
@@ -278,10 +319,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 05</span>
       <h3>Роланд Хильдебранд</h3>
       <span class="role">Ведущий научный сотрудник МФТИ, к.ф.-м.н.</span>
-      <span class="tags"><span>4 декабря 2025</span><span>35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>4 декабря 2025</span><span title="RUTUBE · 35:21">35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Ростелеком" data-min="39" data-date="2025-11-28" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="Ростелеком" data-min="39" data-seconds="2339" data-date="2025-11-28" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="андрей зима директор департамента ии-решений ростелекома наука">
   <a href="../vypuski/andrey-zima/">
@@ -290,10 +331,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 04</span>
       <h3>Андрей Зима</h3>
       <span class="role">Директор департамента ИИ-решений Ростелекома</span>
-      <span class="tags"><span>28 ноября 2025</span><span>39 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>28 ноября 2025</span><span title="RUTUBE · 38:59">39 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Сеченовский университет" data-min="37" data-date="2025-11-27" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="Сеченовский университет" data-min="37" data-seconds="2218" data-date="2025-11-27" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="филипп копылов профессор, директор института персонализированной кардиологии наука">
   <a href="../vypuski/filipp-kopylov/">
@@ -302,10 +343,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 10</span>
       <h3>Филипп Копылов</h3>
       <span class="role">Профессор, директор Института персонализированной кардиологии</span>
-      <span class="tags"><span>27 ноября 2025</span><span>37 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>27 ноября 2025</span><span title="RUTUBE · 36:58">37 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="ВШЭ|Сбер" data-min="37" data-date="2025-11-27" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="ВШЭ|Сбер" data-min="37" data-seconds="2226" data-date="2025-11-27" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="армен бекларян проректор по исследованиям и инновациям университета rwb наука">
   <a href="../vypuski/armen-beklaryan/">
@@ -314,10 +355,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 03</span>
       <h3>Армен Бекларян</h3>
       <span class="role">Проректор по исследованиям и инновациям Университета RWB</span>
-      <span class="tags"><span>27 ноября 2025</span><span>37 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>27 ноября 2025</span><span title="RUTUBE · 37:06">37 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="SkyEng|Университет Иннополис" data-min="32" data-date="2025-11-26" data-topics="Среда"
+</li><li class="card" data-season="2" data-orgs="SkyEng|Университет Иннополис" data-min="32" data-seconds="1893" data-date="2025-11-26" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="рустам айнетдинов среда">
   <a href="../vypuski/rustam-aynetdinov/">
@@ -326,10 +367,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 02</span>
       <h3>Рустам Айнетдинов</h3>
       
-      <span class="tags"><span>26 ноября 2025</span><span>32 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>26 ноября 2025</span><span title="RUTUBE · 31:33">32 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Минстрой|Сбер" data-min="35" data-date="2025-11-19" data-topics="Среда"
+</li><li class="card" data-season="2" data-orgs="Минстрой|Сбер" data-min="35" data-seconds="2106" data-date="2025-11-19" data-topics="Среда"
     data-plats="vk,rutube"
     data-book="1" data-search="константин михайлик заместитель министра строительства и жкх рф среда">
   <a href="../vypuski/konstantin-mihaylik/">
@@ -338,10 +379,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 01</span>
       <h3>Константин Михайлик</h3>
       <span class="role">Заместитель министра строительства и ЖКХ РФ</span>
-      <span class="tags"><span>19 ноября 2025</span><span>35 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>19 ноября 2025</span><span title="RUTUBE · 35:06">35 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МГУ|МФТИ|РАН|Сбер|Сколтех" data-min="30" data-date="2025-11-14" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="МГУ|МФТИ|РАН|Сбер|Сколтех" data-min="30" data-seconds="1798" data-date="2025-11-14" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="артём оганов кристаллограф, химик, материаловед, профессор ран наука">
   <a href="../vypuski/artem-oganov/">
@@ -350,10 +391,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 45</span>
       <h3>Артём Оганов</h3>
       <span class="role">Кристаллограф, химик, материаловед, профессор РАН</span>
-      <span class="tags"><span>14 ноября 2025</span><span>30 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>14 ноября 2025</span><span title="RUTUBE · 29:58">30 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="ДВФУ|Университет Иннополис" data-min="36" data-date="2025-11-11" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="ДВФУ|Университет Иннополис" data-min="36" data-seconds="2186" data-date="2025-11-11" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="михаил кривопал проректор по дпо двфу среда">
   <a href="../vypuski/mihail-krivopal/">
@@ -362,10 +403,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 44</span>
       <h3>Михаил Кривопал</h3>
       <span class="role">Проректор по ДПО ДВФУ</span>
-      <span class="tags"><span>11 ноября 2025</span><span>36 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>11 ноября 2025</span><span title="RUTUBE · 36:26">36 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="AIRI|Сбер|Университет Иннополис" data-min="36" data-date="2025-11-07" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="AIRI|Сбер|Университет Иннополис" data-min="35" data-seconds="2114" data-date="2025-11-07" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="андрей кузнецов директор лаборатории fusionbrain, airi (сбер) наука">
   <a href="../vypuski/andrey-kuznetsov/">
@@ -374,10 +415,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 43</span>
       <h3>Андрей Кузнецов</h3>
       <span class="role">Директор лаборатории FusionBrain, AIRI · Сбер</span>
-      <span class="tags"><span>7 ноября 2025</span><span>36 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>7 ноября 2025</span><span title="RUTUBE · 35:14">35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Росатом|Университет Иннополис" data-min="51" data-date="2025-11-03" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="Росатом|Университет Иннополис" data-min="50" data-seconds="3025" data-date="2025-11-03" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="гульнара биккулова ответственность">
   <a href="../vypuski/gulnara-bikkulova/">
@@ -386,10 +427,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 42</span>
       <h3>Гульнара Биккулова</h3>
       
-      <span class="tags"><span>3 ноября 2025</span><span>51 мин</span><span>Ответственность</span></span>
+      <span class="tags"><span>3 ноября 2025</span><span title="RUTUBE · 50:25">50 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Минобрнауки|Росатом|Университет Иннополис" data-min="32" data-date="2025-10-30" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="Минобрнауки|Росатом|Университет Иннополис" data-min="33" data-seconds="1959" data-date="2025-10-30" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="екатерина солнцева заместитель председателя правительства нижегородской области наука">
   <a href="../vypuski/ekaterina-solntseva/">
@@ -398,10 +439,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 41</span>
       <h3>Екатерина Солнцева</h3>
       <span class="role">Заместитель председателя правительства Нижегородской области</span>
-      <span class="tags"><span>30 октября 2025</span><span>32 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>30 октября 2025</span><span title="RUTUBE · 32:39">33 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ|Сбер|Сколтех" data-min="33" data-date="2025-10-29" data-topics="Наука"
+</li><li class="card" data-season="2" data-orgs="МФТИ|Сбер|Сколтех" data-min="33" data-seconds="1975" data-date="2025-10-29" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="александр квашнин профессор, руководитель научной группы сколтеха наука">
   <a href="../vypuski/aleksandr-kvashnin/">
@@ -410,10 +451,10 @@
       <span class="no">СЕЗОН 2 · ВЫПУСК 09</span>
       <h3>Александр Квашнин</h3>
       <span class="role">Профессор, руководитель научной группы Сколтеха</span>
-      <span class="tags"><span>29 октября 2025</span><span>33 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>29 октября 2025</span><span title="RUTUBE · 32:55">33 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис|Яндекс" data-min="36" data-date="2025-10-24" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис|Яндекс" data-min="35" data-seconds="2104" data-date="2025-10-24" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="александр крайнов директор по развитию технологий ии, яндекс наука">
   <a href="../vypuski/aleksandr-kraynov/">
@@ -422,10 +463,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 39</span>
       <h3>Александр Крайнов</h3>
       <span class="role">Директор по развитию технологий ИИ, Яндекс</span>
-      <span class="tags"><span>24 октября 2025</span><span>36 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>24 октября 2025</span><span title="RUTUBE · 35:04">35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ|РАН" data-min="50" data-date="2025-10-23" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="МФТИ|РАН" data-min="50" data-seconds="2994" data-date="2025-10-23" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="игорь петров доктор физико-математических наук, профессор наука">
   <a href="../vypuski/igor-petrov/">
@@ -434,10 +475,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 40</span>
       <h3>Игорь Петров</h3>
       <span class="role">Доктор физико-математических наук, профессор</span>
-      <span class="tags"><span>23 октября 2025</span><span>50 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>23 октября 2025</span><span title="RUTUBE · 49:54">50 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Минэнерго" data-min="33" data-date="2025-10-22" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="Минэнерго" data-min="32" data-seconds="1901" data-date="2025-10-22" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="эдуард шереметцев заместитель министра энергетики рф среда">
   <a href="../vypuski/eduard-sheremettsev/">
@@ -446,10 +487,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 38</span>
       <h3>Эдуард Шереметцев</h3>
       <span class="role">Заместитель министра энергетики РФ</span>
-      <span class="tags"><span>22 октября 2025</span><span>33 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>22 октября 2025</span><span title="RUTUBE · 31:41">32 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="VK" data-min="33" data-date="2025-10-17" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="VK" data-min="32" data-seconds="1908" data-date="2025-10-17" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="георгий щелканов директор по работе с вузами vk ответственность">
   <a href="../vypuski/georgiy-schelkanov/">
@@ -458,10 +499,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 37</span>
       <h3>Георгий Щелканов</h3>
       <span class="role">Директор по работе с вузами VK</span>
-      <span class="tags"><span>17 октября 2025</span><span>33 мин</span><span>Ответственность</span></span>
+      <span class="tags"><span>17 октября 2025</span><span title="RUTUBE · 31:48">32 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="ВШЭ|МГУ" data-min="46" data-date="2025-10-11" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="ВШЭ|МГУ" data-min="47" data-seconds="2798" data-date="2025-10-11" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="алексей никитин доцент кафедры общей математики вмк мгу наука">
   <a href="../vypuski/aleksey-nikitin/">
@@ -470,10 +511,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 36</span>
       <h3>Алексей Никитин</h3>
       <span class="role">Доцент кафедры общей математики ВМК МГУ</span>
-      <span class="tags"><span>11 октября 2025</span><span>46 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>11 октября 2025</span><span title="RUTUBE · 46:38">47 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="УрФУ" data-min="38" data-date="2025-10-10" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="УрФУ" data-min="38" data-seconds="2294" data-date="2025-10-10" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="ойбек партов заместитель проректора урфу по информационной политике среда">
   <a href="../vypuski/oybek-partov/">
@@ -482,10 +523,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 33</span>
       <h3>Ойбек Партов</h3>
       <span class="role">Заместитель проректора УрФУ по информационной политике</span>
-      <span class="tags"><span>10 октября 2025</span><span>38 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>10 октября 2025</span><span title="RUTUBE · 38:14">38 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="37" data-date="2025-10-04" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="35" data-seconds="2117" data-date="2025-10-04" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="владимир максименко профессор, доктор физико-математических наук наука">
   <a href="../vypuski/vladimir-maksimenko/">
@@ -494,10 +535,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 35</span>
       <h3>Владимир Максименко</h3>
       <span class="role">Профессор, доктор физико-математических наук</span>
-      <span class="tags"><span>4 октября 2025</span><span>37 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>4 октября 2025</span><span title="RUTUBE · 35:17">35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МГУ|МИАН|РАН" data-min="36" data-date="2025-10-04" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="МГУ|МИАН|РАН" data-min="35" data-seconds="2100" data-date="2025-10-04" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="николай андреев математик наука">
   <a href="../vypuski/nikolay-andreev/">
@@ -506,10 +547,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 34</span>
       <h3>Николай Андреев</h3>
       <span class="role">Математик</span>
-      <span class="tags"><span>4 октября 2025</span><span>36 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>4 октября 2025</span><span title="RUTUBE · 35:00">35 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="ННГАСУ" data-min="45" data-date="2025-09-08" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="ННГАСУ" data-min="44" data-seconds="2644" data-date="2025-09-08" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="дмитрий щеголев ректор нижегородского архитектурно-строительного университета среда">
   <a href="../vypuski/dmitriy-schegolev/">
@@ -518,10 +559,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 31</span>
       <h3>Дмитрий Щеголев</h3>
       <span class="role">Ректор Нижегородского архитектурно-строительного университета</span>
-      <span class="tags"><span>8 сентября 2025</span><span>45 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>8 сентября 2025</span><span title="RUTUBE · 44:04">44 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="АН Татарстана|Университет Иннополис" data-min="49" data-date="2025-09-03" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="АН Татарстана|Университет Иннополис" data-min="49" data-seconds="2969" data-date="2025-09-03" data-topics="Наука"
     data-plats="vk,rutube"
     data-book="1" data-search="рифкат минниханов президент академии наук республики татарстан наука">
   <a href="../vypuski/rifkat-minnihanov/">
@@ -530,10 +571,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 29</span>
       <h3>Рифкат Минниханов</h3>
       <span class="role">Президент Академии наук Республики Татарстан</span>
-      <span class="tags"><span>3 сентября 2025</span><span>49 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>3 сентября 2025</span><span title="RUTUBE · 49:29">49 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Сколково|Университет Иннополис" data-min="41" data-date="2025-09-02" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="Сколково|Университет Иннополис" data-min="40" data-seconds="2404" data-date="2025-09-02" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="руслан шагалеев среда">
   <a href="../vypuski/ruslan-shagaleev/">
@@ -542,10 +583,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 30</span>
       <h3>Руслан Шагалеев</h3>
       
-      <span class="tags"><span>2 сентября 2025</span><span>41 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>2 сентября 2025</span><span title="RUTUBE · 40:04">40 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="" data-min="31" data-date="2025-08-27" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="" data-min="29" data-seconds="1751" data-date="2025-08-27" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="александр горбань ведущий учёный, доктор физико-математических наук наука">
   <a href="../vypuski/aleksandr-gorban/">
@@ -554,10 +595,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 28</span>
       <h3>Александр Горбань</h3>
       <span class="role">Ведущий учёный, доктор физико-математических наук</span>
-      <span class="tags"><span>27 августа 2025</span><span>31 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>27 августа 2025</span><span title="RUTUBE · 29:11">29 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="" data-min="42" data-date="2025-08-12" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="" data-min="41" data-seconds="2430" data-date="2025-08-12" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="ксения прохоренко ответственность">
   <a href="../vypuski/kseniya-prohorenko/">
@@ -566,10 +607,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 26</span>
       <h3>Ксения Прохоренко</h3>
       
-      <span class="tags"><span>12 августа 2025</span><span>42 мин</span><span>Ответственность</span></span>
+      <span class="tags"><span>12 августа 2025</span><span title="RUTUBE · 40:30">41 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="40" data-date="2025-08-04" data-topics="Дисциплина"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="40" data-seconds="2416" data-date="2025-08-04" data-topics="Дисциплина"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="кристина жукова тренер по ораторскому искусству дисциплина">
   <a href="../vypuski/kristina-zhukova/">
@@ -578,10 +619,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 25</span>
       <h3>Кристина Жукова</h3>
       <span class="role">Тренер по ораторскому искусству</span>
-      <span class="tags"><span>4 августа 2025</span><span>40 мин</span><span>Дисциплина</span></span>
+      <span class="tags"><span>4 августа 2025</span><span title="RUTUBE · 40:16">40 мин</span><span>Дисциплина</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="35" data-date="2025-07-25" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="35" data-seconds="2106" data-date="2025-07-25" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="татьяна юсупова основатель и генеральный директор «sayhire» ответственность">
   <a href="../vypuski/tatyana-yusupova/">
@@ -590,10 +631,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 24</span>
       <h3>Татьяна Юсупова</h3>
       <span class="role">Основатель и генеральный директор «SayHire»</span>
-      <span class="tags"><span>25 июля 2025</span><span>35 мин</span><span>Ответственность</span></span>
+      <span class="tags"><span>25 июля 2025</span><span title="RUTUBE · 35:06">35 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="РАН" data-min="50" data-date="2025-07-24" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="РАН" data-min="49" data-seconds="2967" data-date="2025-07-24" data-topics="Наука"
     data-plats="vk,rutube"
     data-book="1" data-search="николай кузнецов член-корреспондент ран спбгу наука">
   <a href="../vypuski/nikolay-kuznetsov/">
@@ -602,10 +643,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 23</span>
       <h3>Николай Кузнецов</h3>
       <span class="role">Член-корреспондент РАН, завкафедрой прикладной кибернетики СПбГУ</span>
-      <span class="tags"><span>24 июля 2025</span><span>50 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>24 июля 2025</span><span title="RUTUBE · 49:27">49 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="РАН" data-min="" data-date="2025-07-24" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="РАН" data-min="36" data-seconds="2187" data-date="2025-07-24" data-topics="Наука"
     data-plats="vk,rutube"
     data-book="1" data-search="сергей николенко доктор физико-математических наук машинное обучение наука">
   <a href="../vypuski/sergey-nikolenko/">
@@ -614,10 +655,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 23</span>
       <h3>Сергей Николенко</h3>
       <span class="role">Доктор физико-математических наук</span>
-      <span class="tags"><span>24 июля 2025</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>24 июля 2025</span><span title="RUTUBE · 36:27">36 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="" data-min="33" data-date="2025-07-24" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="" data-min="33" data-seconds="1984" data-date="2025-07-24" data-topics="Наука"
     data-plats="vk,rutube"
     data-book="1" data-search="александр горнов доктор технических наук оптимизация наука">
   <a href="../vypuski/aleksandr-gornov/">
@@ -626,10 +667,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 23</span>
       <h3>Александр Горнов</h3>
       <span class="role">Доктор технических наук, специалист по методам оптимизации</span>
-      <span class="tags"><span>24 июля 2025</span><span>33 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>24 июля 2025</span><span title="RUTUBE · 33:04">33 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Росатом|Университет Иннополис" data-min="34" data-date="2025-07-18" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="Росатом|Университет Иннополис" data-min="34" data-seconds="2010" data-date="2025-07-18" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="егор бологов директор департамента обучения технической академии росатома ответственность">
   <a href="../vypuski/egor-bologov/">
@@ -638,10 +679,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 22</span>
       <h3>Егор Бологов</h3>
       <span class="role">Директор департамента обучения Технической академии Росатома</span>
-      <span class="tags"><span>18 июля 2025</span><span>34 мин</span><span>Ответственность</span></span>
+      <span class="tags"><span>18 июля 2025</span><span title="RUTUBE · 33:30">34 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="" data-min="38" data-date="2025-07-10" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="" data-min="38" data-seconds="2262" data-date="2025-07-10" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="александр перемятов вице-президент союза торговых центров ответственность">
   <a href="../vypuski/aleksandr-peremyatov/">
@@ -650,10 +691,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 21</span>
       <h3>Александр Перемятов</h3>
       <span class="role">Вице-президент Союза Торговых Центров</span>
-      <span class="tags"><span>10 июля 2025</span><span>38 мин</span><span>Ответственность</span></span>
+      <span class="tags"><span>10 июля 2025</span><span title="RUTUBE · 37:42">38 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="" data-date="2025-07-05" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="31" data-seconds="1855" data-date="2025-07-05" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="искандер бариев ответственность">
   <a href="../vypuski/iskander-bariev/">
@@ -662,10 +703,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 20</span>
       <h3>Искандер Бариев</h3>
       
-      <span class="tags"><span>5 июля 2025</span><span>Ответственность</span></span>
+      <span class="tags"><span>5 июля 2025</span><span title="RUTUBE · 30:55">31 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="ВШЭ|МФТИ" data-min="" data-date="2025-07-03" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="ВШЭ|МФТИ" data-min="47" data-seconds="2843" data-date="2025-07-03" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="владимир гордин профессор-исследователь вшэ и мфти наука">
   <a href="../vypuski/vladimir-gordin/">
@@ -674,10 +715,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 19</span>
       <h3>Владимир Гордин</h3>
       <span class="role">Профессор-исследователь ВШЭ и МФТИ</span>
-      <span class="tags"><span>3 июля 2025</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>3 июля 2025</span><span title="RUTUBE · 47:23">47 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ|РАН|ЦЭМИ" data-min="" data-date="2025-06-23" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="МФТИ|РАН|ЦЭМИ" data-min="38" data-seconds="2253" data-date="2025-06-23" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="алексей савватеев математик, доктор физико-математических наук наука">
   <a href="../vypuski/aleksey-savvateev/sezon-1/">
@@ -686,10 +727,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 18</span>
       <h3>Алексей Савватеев</h3>
       <span class="role">Математик, доктор физико-математических наук</span>
-      <span class="tags"><span>23 июня 2025</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>23 июня 2025</span><span title="RUTUBE · 37:33">38 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="" data-date="2025-06-16" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="50" data-seconds="2999" data-date="2025-06-16" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="виталий арбузов ответственность">
   <a href="../vypuski/vitaliy-arbuzov/">
@@ -698,10 +739,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 17</span>
       <h3>Виталий Арбузов</h3>
       
-      <span class="tags"><span>16 июня 2025</span><span>Ответственность</span></span>
+      <span class="tags"><span>16 июня 2025</span><span title="RUTUBE · 49:59">50 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="" data-min="" data-date="2025-06-10" data-topics="Дисциплина"
+</li><li class="card" data-season="1" data-orgs="" data-min="42" data-seconds="2540" data-date="2025-06-10" data-topics="Дисциплина"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="владислав феофанов дисциплина">
   <a href="../vypuski/vladislav-feofanov/">
@@ -710,10 +751,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 15</span>
       <h3>Владислав Феофанов</h3>
       
-      <span class="tags"><span>10 июня 2025</span><span>Дисциплина</span></span>
+      <span class="tags"><span>10 июня 2025</span><span title="RUTUBE · 42:20">42 мин</span><span>Дисциплина</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Promobot" data-min="" data-date="2025-05-30" data-topics="Ответственность"
+</li><li class="card" data-season="1" data-orgs="Promobot" data-min="38" data-seconds="2253" data-date="2025-05-30" data-topics="Ответственность"
     data-plats="vk,youtube,rutube"
     data-book="0" data-search="максим чугунов генеральный директор promobot ответственность">
   <a href="../vypuski/maksim-chugunov/">
@@ -722,10 +763,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 14</span>
       <h3>Максим Чугунов</h3>
       <span class="role">Генеральный директор Promobot</span>
-      <span class="tags"><span>30 мая 2025</span><span>Ответственность</span></span>
+      <span class="tags"><span>30 мая 2025</span><span title="RUTUBE · 37:33">38 мин</span><span>Ответственность</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ|Университет Иннополис" data-min="" data-date="2025-05-15" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="МФТИ|Университет Иннополис" data-min="82" data-seconds="4948" data-date="2025-05-15" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="александр гасников ректор университета иннополис наука">
   <a href="../vypuski/aleksandr-gasnikov/sezon-1/">
@@ -734,10 +775,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 12</span>
       <h3>Александр Гасников</h3>
       <span class="role">Ректор Университета Иннополис</span>
-      <span class="tags"><span>15 мая 2025</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>15 мая 2025</span><span title="RUTUBE · 82:28">82 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="" data-date="2025-05-12" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="62" data-seconds="3731" data-date="2025-05-12" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="евгений бобров проректор университета иннополис среда">
   <a href="../vypuski/evgeniy-bobrov/">
@@ -746,10 +787,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 11</span>
       <h3>Евгений Бобров</h3>
       <span class="role">Проректор Университета Иннополис</span>
-      <span class="tags"><span>12 мая 2025</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>12 мая 2025</span><span title="RUTUBE · 62:11">62 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="" data-date="2025-05-12" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="55" data-seconds="3294" data-date="2025-05-12" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="сергей ежов директор школы «иннополис» среда">
   <a href="../vypuski/sergey-ezhov/">
@@ -758,10 +799,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 10</span>
       <h3>Сергей Ежов</h3>
       <span class="role">Директор школы «Иннополис»</span>
-      <span class="tags"><span>12 мая 2025</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>12 мая 2025</span><span title="RUTUBE · 54:54">55 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="КНИТУ-КАИ" data-min="" data-date="2025-04-30" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="КНИТУ-КАИ" data-min="60" data-seconds="3592" data-date="2025-04-30" data-topics="Наука"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="леонид шабалин директор передовой инженерной школы каи наука">
   <a href="../vypuski/leonid-shabalin/">
@@ -770,10 +811,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 08</span>
       <h3>Леонид Шабалин</h3>
       <span class="role">Директор передовой инженерной школы КАИ</span>
-      <span class="tags"><span>30 апреля 2025</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>30 апреля 2025</span><span title="RUTUBE · 59:52">60 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МФТИ" data-min="" data-date="2025-04-25" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="МФТИ" data-min="40" data-seconds="2415" data-date="2025-04-25" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="светлана красночуб исполнительный директор фонда целевого капитала мфти среда">
   <a href="../vypuski/svetlana-krasnochub/">
@@ -782,10 +823,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 07</span>
       <h3>Светлана Красночуб</h3>
       <span class="role">Исполнительный директор Фонда целевого капитала МФТИ</span>
-      <span class="tags"><span>25 апреля 2025</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>25 апреля 2025</span><span title="RUTUBE · 40:15">40 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="" data-date="2025-04-18" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="40" data-seconds="2404" data-date="2025-04-18" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="евгений данилов генеральный директор ао «иннополис» среда">
   <a href="../vypuski/evgeniy-danilov/">
@@ -794,10 +835,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 06</span>
       <h3>Евгений Данилов</h3>
       <span class="role">Генеральный директор АО «Иннополис»</span>
-      <span class="tags"><span>18 апреля 2025</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>18 апреля 2025</span><span title="RUTUBE · 40:04">40 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="МГУ|Минобрнауки" data-min="" data-date="2025-04-18" data-topics="Наука"
+</li><li class="card" data-season="1" data-orgs="МГУ|Минобрнауки" data-min="33" data-seconds="1953" data-date="2025-04-18" data-topics="Наука"
     data-plats="vk,rutube"
     data-book="1" data-search="ольга петрова заместитель министра науки и высшего образования рф наука">
   <a href="../vypuski/olga-petrova/">
@@ -806,10 +847,10 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 05</span>
       <h3>Ольга Петрова</h3>
       <span class="role">Заместитель министра науки и высшего образования РФ</span>
-      <span class="tags"><span>18 апреля 2025</span><span>Наука</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>18 апреля 2025</span><span title="RUTUBE · 32:33">33 мин</span><span>Наука</span><span class="bk">глава книги</span></span>
     </span>
   </a>
-</li><li class="card" data-orgs="Университет Иннополис" data-min="" data-date="2025-03-28" data-topics="Среда"
+</li><li class="card" data-season="1" data-orgs="Университет Иннополис" data-min="46" data-seconds="2776" data-date="2025-03-28" data-topics="Среда"
     data-plats="vk,youtube,rutube"
     data-book="1" data-search="арман костанян директор лицея иннополис среда">
   <a href="../vypuski/arman-kostanyan/">
@@ -818,7 +859,7 @@
       <span class="no">СЕЗОН 1 · ВЫПУСК 03</span>
       <h3>Арман Костанян</h3>
       <span class="role">Директор Лицея Иннополис</span>
-      <span class="tags"><span>28 марта 2025</span><span>Среда</span><span class="bk">глава книги</span></span>
+      <span class="tags"><span>28 марта 2025</span><span title="RUTUBE · 46:16">46 мин</span><span>Среда</span><span class="bk">глава книги</span></span>
     </span>
   </a>
 </li></ul>
@@ -831,7 +872,7 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="logo">Путь покорителя</div>
-    <div class="pl"><a href="../kak-my-rabotaem/">Как мы работаем</a><a href="../privacy/">Конфиденциальность</a><a href="https://vkvideo.ru/playlist/-229636815_1" rel="noopener">VK Video</a><a href="https://vk.com/public229636815" rel="noopener">Сообщество VK</a><a href="https://t.me/put_pokoritelya" rel="noopener">Telegram</a></div>
+    <div class="pl"><a href="../kak-my-rabotaem/">Как мы работаем</a><a href="../privacy/">Конфиденциальность</a><a href="https://vkvideo.ru/playlist/-932_49686171" rel="noopener">VK Видео</a><a href="https://rutube.ru/plst/1876386/" rel="noopener">RUTUBE</a><a href="https://vk.com/public229636815" rel="noopener">Сообщество VK</a><a href="https://t.me/put_pokoritelya" rel="noopener">Telegram</a></div>
   </div>
   <div class="wrap support"><span class="support-l">При поддержке</span><a href="https://mipt.ru" rel="noopener" target="_blank" aria-label="МФТИ"><img src="/assets/partners/mipt.png" alt="МФТИ" width="283" height="86" loading="lazy"></a><a href="https://innopolis.university/" rel="noopener" target="_blank" aria-label="Университет Иннополис"><img src="/assets/partners/innopolis.svg" alt="Университет Иннополис" width="1146" height="350" loading="lazy"></a></div>
   <div class="wrap colophon">
@@ -839,6 +880,6 @@
     <span class="pg">Подкаст и книга</span>
   </div>
 </footer>
-<script src="../assets/catalog.js?v=20261202-video-events" defer></script>
+<script src="../assets/catalog.js?v=20261213-fixes" defer></script>
 </body>
 </html>

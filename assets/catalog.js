@@ -34,6 +34,10 @@ function plural(n, one, few, many) {
     'url("#photo-tone-warm-editorial") saturate(.946) contrast(1.06) brightness(.997) sepia(.021)');
 })();
 
+function searchText(value) {
+  return String(value || '').normalize('NFC').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+}
+
 /* Фильтры каталога. Карточки уже отрендерены в HTML — JS только прячет лишние,
    поэтому без JS каталог остаётся полным и рабочим. Состояние живёт в URL. */
 (function () {
@@ -41,7 +45,7 @@ function plural(n, one, few, many) {
   if (!list) return;
 
   var cards = [].slice.call(list.querySelectorAll('[data-topics]'));
-  var chips = [].slice.call(document.querySelectorAll('.chip[data-topic],.chip[data-plat],.chip[data-book]'));
+  var chips = [].slice.call(document.querySelectorAll('.chip[data-season],.chip[data-topic],.chip[data-plat],.chip[data-book]'));
   var search = document.getElementById('q');
   var count = document.getElementById('count');
   var reset = document.getElementById('reset');
@@ -53,9 +57,28 @@ function plural(n, one, few, many) {
      у части выпусков даты нет, и они должны остаться там, где стояли. */
   var natural = cards.slice();
 
-  var state = { topics: [], plats: [], book: false, q: '', sort: 'date', org: '' };
+  var state = { seasons: [], topics: [], plats: [], book: false, q: '', sort: 'date', org: '' };
+
+  var toggleFilters = document.getElementById('filter-toggle');
+  var filters = document.getElementById('catalog-filters');
+  if (toggleFilters && filters) {
+    var mobile = matchMedia('(max-width:760px)');
+    var expanded = false;
+    function layoutFilters() {
+      toggleFilters.hidden = !mobile.matches;
+      filters.hidden = mobile.matches && !expanded;
+      toggleFilters.setAttribute('aria-expanded', String(!filters.hidden));
+    }
+    toggleFilters.addEventListener('click', function () {
+      expanded = !expanded;
+      layoutFilters();
+    });
+    mobile.addEventListener('change', layoutFilters);
+    layoutFilters();
+  }
 
   function matches(card) {
+    if (state.seasons.length && !state.seasons.includes(card.dataset.season)) return false;
     if (state.book && card.dataset.book !== '1') return false;
     /* Организация — «связан с», а не «место работы сейчас»: берётся из
        биографии героя, поэтому у одного человека их может быть несколько.
@@ -73,23 +96,26 @@ function plural(n, one, few, many) {
       if (!state.plats.some(function (x) { return p.indexOf(x) > -1; })) return false;
     }
     if (state.q) {
-      var hay = card.dataset.search;
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var hay = searchText([card.dataset.search, card.dataset.title, card.dataset.orgs,
+                            card.textContent].join(' '));
+      var words = searchText(state.q).split(/\s+/).filter(Boolean);
       if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return false;
     }
     return true;
   }
 
-  /* Порядок карточек. Длительность есть не у всех (15 из 57 без неё) —
-     такие уезжают в конец при сортировке по минутам, а не притворяются
-     нулевыми: ноль поставил бы их первыми в «сначала короткие». */
+  // При равной длительности сохраняем порядок каталога. Неизвестные идут в конец.
+  function duration(card) {
+    return Number(card.dataset.seconds) || Number(card.dataset.min) * 60;
+  }
+
   function reorder() {
     var order = natural;
     if (state.sort === 'short' || state.sort === 'long') {
       var sign = state.sort === 'short' ? 1 : -1;
       order = natural.slice().sort(function (a, b) {
-        var x = parseInt(a.dataset.min, 10), y = parseInt(b.dataset.min, 10);
-        var nx = isNaN(x), ny = isNaN(y);
+        var x = duration(a), y = duration(b);
+        var nx = !(x > 0), ny = !(y > 0);
         if (nx && ny) return 0;
         if (nx) return 1;
         if (ny) return -1;
@@ -109,8 +135,11 @@ function plural(n, one, few, many) {
       if (ok) shown++;
     });
     reorder();
-    /* Карточек 56, а выпусков 55: выпуск 23 совместный и показан двумя
-   героями. Поэтому счётчик считает записи каталога, а не выпуски. */
+    if (toggleFilters) {
+      var active = state.seasons.length + state.topics.length + state.plats.length + Number(state.book) +
+                   Number(!!state.org) + Number(state.sort !== 'date');
+      toggleFilters.textContent = 'Фильтры и порядок' + (active ? ' (' + active + ')' : '');
+    }
     count.textContent = shown ? shown + ' ' + plural(shown, 'запись', 'записи', 'записей') : '';
     var empty = document.getElementById('empty');
     if (empty) empty.hidden = shown > 0;
@@ -120,6 +149,7 @@ function plural(n, one, few, many) {
        Ввод в поиск заменяет запись — иначе история засоряется посимвольно. */
     if (mode !== false) {
       var p = new URLSearchParams();
+      if (state.seasons.length) p.set('sezon', state.seasons.join(','));
       if (state.topics.length) p.set('tema', state.topics.join(','));
       if (state.plats.length) p.set('gde', state.plats.join(','));
       if (state.book) p.set('kniga', '1');
@@ -137,7 +167,8 @@ function plural(n, one, few, many) {
 
   function syncChips() {
     chips.forEach(function (b) {
-      var on = b.dataset.topic ? state.topics.indexOf(b.dataset.topic) > -1
+      var on = b.dataset.season ? state.seasons.includes(b.dataset.season)
+             : b.dataset.topic ? state.topics.indexOf(b.dataset.topic) > -1
              : b.dataset.plat ? state.plats.indexOf(b.dataset.plat) > -1
              : state.book;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -154,7 +185,8 @@ function plural(n, one, few, many) {
 
   chips.forEach(function (b) {
     b.addEventListener('click', function () {
-      if (b.dataset.topic) toggle(state.topics, b.dataset.topic);
+      if (b.dataset.season) toggle(state.seasons, b.dataset.season);
+      else if (b.dataset.topic) toggle(state.topics, b.dataset.topic);
       else if (b.dataset.plat) toggle(state.plats, b.dataset.plat);
       else state.book = !state.book;
       syncChips(); apply('push');
@@ -179,7 +211,7 @@ function plural(n, one, few, many) {
 
   if (reset) {
     reset.addEventListener('click', function () {
-      state = { topics: [], plats: [], book: false, q: '', sort: 'date', org: '' };
+      state = { seasons: [], topics: [], plats: [], book: false, q: '', sort: 'date', org: '' };
       syncChips(); apply('push');
       if (search) search.focus();
     });
@@ -188,6 +220,9 @@ function plural(n, one, few, many) {
   // восстановление из URL при загрузке и по кнопке «назад»
   function fromUrl() {
     var p = new URLSearchParams(location.search);
+    state.seasons = (p.get('sezon') || '').split(',').filter(function (season) {
+      return season && cards.some(function (c) { return c.dataset.season === season; });
+    });
     state.topics = (p.get('tema') || '').split(',').filter(Boolean);
     state.plats = (p.get('gde') || '').split(',').filter(Boolean);
     state.book = p.get('kniga') === '1';
@@ -213,61 +248,102 @@ function plural(n, one, few, many) {
    поэтому результатом можно поделиться ссылкой. */
 (function () {
   var input = document.getElementById('gq');
-  if (!input) return;
   var out = document.getElementById('gq-out');
   var count = document.getElementById('gq-count');
   var empty = document.getElementById('gq-empty');
-  var idx = null, timer = null;
+  if (!input || !out) return; // Страница героев использует собственный поиск с тем же id.
+  var idx = null, timer = null, loading = false;
+  var more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'chip';
+  more.textContent = 'Показать ещё';
+  more.hidden = true;
+  out.after(more);
 
   function esc(s) {
     return s.replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
-  function mark(text, words) {                 // подсветка совпадений
-    var safe = esc(text);
+  function highlight(text, words) {
+    text = text.normalize('NFC');
+    var hay = searchText(text);
+    if (hay.length !== text.length) return esc(text);
+    var ranges = [];
     words.forEach(function (w) {
-      safe = safe.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'),
-                          '<mark>$1</mark>');
+      for (var i = hay.indexOf(w); i !== -1; i = hay.indexOf(w, i + w.length)) {
+        ranges.push([i, i + w.length]);
+      }
     });
-    return safe;
+    var pos = 0, result = '';
+    ranges.sort(function (a,b) { return a[0] - b[0] || b[1] - a[1]; });
+    ranges.forEach(function (r) {
+      if (r[0] < pos) return;
+      result += esc(text.slice(pos, r[0])) + '<mark>' + esc(text.slice(r[0], r[1])) + '</mark>';
+      pos = r[1];
+    });
+    return result + esc(text.slice(pos));
   }
 
   function render(q) {
-    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) { out.innerHTML = ''; count.textContent = ''; empty.hidden = true; return; }
+    var words = Array.from(new Set(searchText(q).split(' ').filter(Boolean)));
+    out.textContent = '';
+    more.hidden = true;
+    count.textContent = '';
+    empty.hidden = true;
+    if (!words.length) return;
     var hits = idx.filter(function (it) {
-      var hay = (it.t + ' ' + it.s + ' ' + it.x).toLowerCase();
-      return words.every(function (w) { return hay.indexOf(w) > -1; });
+      return words.every(function (w) { return it.hay.includes(w); });
     });
-    // заголовок важнее описания: сначала то, где совпало прямо в названии
-    hits.sort(function (a, b) {
-      var an = a.t.toLowerCase().indexOf(words[0]) > -1 ? 0 : 1;
-      var bn = b.t.toLowerCase().indexOf(words[0]) > -1 ? 0 : 1;
-      return an - bn;
-    });
+    function rank(it) {
+      return (it.k === 'выпуск' ? 0 : 2) + (searchText(it.t).includes(words[0]) ? 0 : 1);
+    }
+    hits.sort(function (a, b) { return rank(a) - rank(b); });
     count.textContent = hits.length ? hits.length + ' ' + plural(hits.length, 'результат', 'результата', 'результатов') : '';
     empty.hidden = hits.length > 0;
-    out.innerHTML = hits.slice(0, 60).map(function (it) {
-      return '<li class="sr-item"><a href="../' + it.u + '">' +
-        '<span class="sr-kind">' + it.k + '</span>' +
-        '<b>' + mark(it.t, words) + '</b>' +
-        '<i>' + esc(it.s) + '</i></a></li>';
-    }).join('');
-    history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname);
+    var pos = 0;
+    function appendPage(focus) {
+      var offset = pos;
+      var batch = hits.slice(pos, pos + 60);
+      out.insertAdjacentHTML('beforeend', batch.map(function (it) {
+        return '<li class="sr-item"><a href="../' + esc(it.u) + '">' +
+          '<span class="sr-kind">' + esc(it.k) + '</span>' +
+          '<b>' + highlight(it.t, words) + '</b>' +
+          '<i>' + esc(it.s) + '</i></a></li>';
+      }).join(''));
+      pos += batch.length;
+      more.hidden = pos >= hits.length;
+      if (focus && batch.length) out.children[offset].querySelector('a').focus();
+    }
+    more.onclick = function () { appendPage(true); };
+    appendPage(false);
   }
 
   function run() {
     var q = input.value.trim();
-    if (idx) return render(q);
-    fetch('index.json').then(function (r) { return r.json(); })
-      .then(function (d) { idx = d; render(q); })
-      .catch(function () { count.textContent = 'Не удалось загрузить индекс поиска.'; });
+    var url = new URL(location.href);
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    if (!q || idx) return render(q);
+    if (loading) return;
+    loading = true;
+    fetch('index.json?v=20261213-fixes').then(function (r) {
+      if (!r.ok) throw Error('search');
+      return r.json();
+    }).then(function (rows) {
+      rows.forEach(function (it) { it.hay = searchText([it.t, it.s, it.x].join(' ')); });
+      idx = rows;
+      render(input.value.trim());
+    }).catch(function () {
+      if (input.value.trim()) count.textContent = 'Не удалось загрузить индекс поиска.';
+    }).finally(function () { loading = false; });
   }
 
   input.addEventListener('input', function () {
     clearTimeout(timer);
-    timer = setTimeout(run, 120);             // не считаем на каждое нажатие
+    if (!input.value.trim()) run();
+    else timer = setTimeout(run, 120);
   });
 
   var start = new URLSearchParams(location.search).get('q');
@@ -291,7 +367,7 @@ function plural(n, one, few, many) {
     cards.forEach(function (c) {
       var ok = (!parts.length || parts.indexOf(c.dataset.part) > -1) &&
                (!query || query.split(/\s+/).every(function (w) {
-                 return c.dataset.search.indexOf(w) > -1;
+                 return searchText(c.dataset.search).indexOf(w) > -1;
                }));
       c.hidden = !ok;
       if (ok) shown++;
@@ -309,7 +385,7 @@ function plural(n, one, few, many) {
     });
   });
   if (search) search.addEventListener('input', function () {
-    query = search.value.trim().toLowerCase(); apply();
+    query = searchText(search.value.trim()); apply();
   });
 
   var shuffle = document.getElementById('q-shuffle');
@@ -1345,7 +1421,7 @@ function plural(n, one, few, many) {
     if (state.ch && r.dataset.ch !== '1') return false;
     if (state.s.length && !r.dataset.s.split(',').some(function (season) { return state.s.indexOf(season) >= 0; })) return false;
     if (state.q) {
-      var hay = r.dataset.q;
+      var hay = searchText(r.dataset.q);
       return state.q.split(/\s+/).filter(Boolean).every(function (w) {
         return hay.indexOf(w) > -1;
       });
@@ -1419,7 +1495,7 @@ function plural(n, one, few, many) {
 
   if (search) {
     search.addEventListener('input', function () {
-      state.q = search.value.trim().toLowerCase();
+      state.q = searchText(search.value.trim());
       apply('replace');
     });
   }
@@ -1441,7 +1517,7 @@ function plural(n, one, few, many) {
   function fromUrl() {
     var p = new URLSearchParams(location.search);
     state = { s: [], ch: false, q: '', sort: 'fam' };
-    if (p.get('q')) { state.q = p.get('q').toLowerCase(); }
+    if (p.get('q')) { state.q = searchText(p.get('q')); }
     if (search) search.value = p.get('q') || '';
     if (p.get('sezon')) state.s = p.get('sezon').split(',');
     if (p.get('kniga')) state.ch = true;
@@ -1471,9 +1547,9 @@ function plural(n, one, few, many) {
   var openedPlayers = new WeakSet();
   var episodePlatforms = /(^|\.)(vk\.com|vk\.ru|vkvideo\.ru|youtube\.com|youtu\.be|rutube\.ru|podster\.fm|music\.yandex\.ru|podcasts\.apple\.com)$/;
 
-  function send(goal, target, provider) {
+  function send(goal, target, provider, extra) {
     if (!goal || typeof window.ym !== 'function') return false;
-    var params = { page: location.pathname };
+    var params = Object.assign({ page: location.pathname }, extra);
     if (target) params.destination = target;
     if (provider) params.provider = provider;
     try {
@@ -1485,7 +1561,18 @@ function plural(n, one, few, many) {
     }
   }
 
+  function placement(link) {
+    if (link.closest('footer')) return 'footer';
+    if (link.closest('.studio-actions')) return 'hero';
+    if (link.closest('.studio-shelf')) return 'latest';
+    if (link.closest('#gq-out')) return 'search';
+    if (link.closest('#list')) return 'catalog';
+    if (link.closest('.ep-hero')) return 'episode';
+    return 'content';
+  }
+
   function goalForLink(link) {
+    if (link.hasAttribute('data-time')) return null;
     var url;
     try { url = new URL(link.href, location.href); } catch (e) { return null; }
 
@@ -1493,13 +1580,27 @@ function plural(n, one, few, many) {
       return ['telegram_click', url.hostname];
     }
     if (url.origin !== location.origin && episodePlatforms.test(url.hostname)) {
-      return ['watch_episode', url.hostname];
+      var provider = /(^|\.)vk(video)?\.(ru|com)$/.test(url.hostname) ? 'vk'
+                   : /(^|\.)rutube\.ru$/.test(url.hostname) ? 'rutube'
+                   : /(^|\.)(youtube\.com|youtu\.be)$/.test(url.hostname) ? 'youtube' : 'audio';
+      if (/^\/(?:playlist|plst)(?:\/|$)/.test(url.pathname)) {
+        return ['playlist_open', url.hostname, provider];
+      }
+      var episode = provider === 'vk' ? /^\/video-?\d+_\d+/.test(url.pathname)
+                  : provider === 'rutube' ? /^\/video\/[a-f0-9]+/.test(url.pathname)
+                  : provider === 'youtube' ? (url.hostname === 'youtu.be' ? url.pathname.length > 1
+                      : url.pathname === '/watch' && url.searchParams.has('v'))
+                  : /\/(?:track|episode)\/\d+/.test(url.pathname) || url.searchParams.has('i');
+      return episode ? ['watch_episode', url.hostname, provider] : null;
     }
     if (url.origin !== location.origin) return null;
 
     var path = url.pathname.replace(/\/{2,}/g, '/');
     if (/^\/s-chego-nachat\/?$/.test(path)) return ['start_route', path];
-    if (/^\/vypuski\/[^/]+\/?$/.test(path)) return ['episode_open', path];
+    if (/^\/vypuski\/[^/]+(?:\/sezon-1)?\/?$/.test(path)) {
+      var anchor = /^#(pervyy|novyy)-vypusk$/.test(url.hash) ? url.hash : '';
+      return ['episode_open', path + anchor];
+    }
     if (/^\/kniga\/[^/]+\/?$/.test(path)) return ['chapter_open', path];
     if (/^\/partneram\/?$/.test(path)) return ['partner_open', path];
     if (/^\/stat-geroem\/?$/.test(path)) return ['hero_apply', path];
@@ -1512,7 +1613,15 @@ function plural(n, one, few, many) {
     var link = event.target.closest && event.target.closest('a[href]');
     if (!link) return;
     var match = goalForLink(link);
-    if (match) send(match[0], match[1]);
+    if (match) {
+      var extra = {};
+      if (['episode_open','playlist_open','watch_episode'].includes(match[0])) {
+        extra.placement = placement(link);
+        var ep = link.closest('.ep-hero');
+        if (ep && /^(pervyy|novyy)-vypusk$/.test(ep.id)) extra.interview = ep.id;
+      }
+      send(match[0], match[1], match[2], extra);
+    }
   }, true);
 
   document.addEventListener('play', function (event) {
@@ -1524,13 +1633,35 @@ function plural(n, one, few, many) {
     }
   }, true);
 
+  document.addEventListener('pp:promo-start', function (event) {
+    var video = event.target;
+    if (video.id !== 'studio-promo' || !event.detail) return;
+    var info = {
+      promo: video.dataset.promo === 'season3' ? 'season3' : 'intro',
+      mode: event.detail.mode === 'manual' ? 'manual' : 'auto',
+      muted: video.muted
+    };
+    if (!playedBackgrounds.has(video) && send('background_video_play', null, null, info)) {
+      playedBackgrounds.add(video);
+    }
+    if (event.detail.changed) send('promo_change', null, null, info);
+  });
+
+  document.addEventListener('pp:promo-sound', function (event) {
+    if (event.target.id !== 'studio-promo' || event.target.muted) return;
+    send('promo_sound_on', null, null, { promo: event.target.dataset.promo === 'season3' ? 'season3' : 'intro' });
+  });
+
   document.addEventListener('pp:episode-player-open', function (event) {
     var box = event.target;
     var provider = event.detail && event.detail.provider;
     if (['vk', 'rutube', 'youtube'].indexOf(provider) === -1) return;
     if (!box || !box.matches || !box.matches('.yt') || !box.querySelector('iframe')) return;
     // Это открытие плеера по клику, НЕ подтверждённое воспроизведение или досмотр.
-    if (!openedPlayers.has(box) && send('episode_player_open', null, provider)) {
+    var ep = box.closest('.ep-hero');
+    var extra = {};
+    if (ep && /^(pervyy|novyy)-vypusk$/.test(ep.id)) extra.interview = ep.id;
+    if (!openedPlayers.has(box) && send('episode_player_open', null, provider, extra)) {
       openedPlayers.add(box);
     }
   });

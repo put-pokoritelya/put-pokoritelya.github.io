@@ -24,7 +24,7 @@
 <link rel="alternate" type="application/rss+xml" title="Путь покорителя — выпуски" href="https://put-pokoritelya.ru/rss.xml">
 <link rel="preload" as="image" href="assets/video/promo-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts/site-fonts.css?v=20261212">
-<link rel="stylesheet" href="assets/site.css?v=20261212-nav">
+<link rel="stylesheet" href="assets/site.css?v=20261213-fixes">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastSeries","name":"Путь покорителя","url":"https://put-pokoritelya.ru/","description":"Интервью с учёными, ректорами, инженерами и основателями технологических компаний. Подкаст и книга о науке, образовании, искусственном интеллекте и людях, которые строят будущее.","webFeed":"https://put-pokoritelya.ru/rss.xml","creator":{"@type":"Person","@id":"https://put-pokoritelya.ru/aleksandr-ermolchev/#person","name":"Александр Ермольчев","url":"https://put-pokoritelya.ru/aleksandr-ermolchev/"},"author":{"@id":"https://put-pokoritelya.ru/aleksandr-ermolchev/#person"}}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -38,7 +38,7 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/111842396" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<link rel="stylesheet" href="assets/home-studio.css?v=20261212-audit">
+<link rel="stylesheet" href="assets/home-studio.css?v=20261213-fixes">
 </head>
 <body>
 <a class="skip" href="#main">К основному содержанию</a>
@@ -77,10 +77,12 @@
        poster="assets/video/promo-poster.jpg" aria-label="Ролик о проекте «Путь покорителя»">
   <source src="assets/video/promo-mobile.mp4?v=20261112-restored" type="video/mp4" media="(max-width:760px)">
   <source src="assets/video/promo.mp4?v=20261112-restored" type="video/mp4">
+  <track kind="captions" srclang="ru" label="Русский" src="assets/video/promo.ru.vtt">
 </video>
         <div class="studio-player-controls" hidden>
           <button type="button" class="studio-player-play" aria-controls="studio-promo">Смотреть</button>
           <button type="button" class="studio-player-sound" aria-controls="studio-promo">Выключить звук</button>
+          <button type="button" class="studio-player-cc" aria-controls="studio-promo" aria-label="Субтитры на русском" aria-pressed="false">CC</button>
         </div>
       </div>
       <aside class="studio-shelf" id="svezhee" aria-labelledby="studio-shelf-title">
@@ -143,6 +145,7 @@
             <span><small>Сергей Самойленко</small><strong>Узнать, чтобы увидеть</strong></span>
           </a></li>
         </ul>
+        <a class="studio-season-link" href="vypuski/?sezon=3" hidden>Все выпуски третьего сезона <span aria-hidden="true">→</span></a>
         <div class="studio-footer">
           <a class="studio-all" href="vypuski/">Все выпуски <span aria-hidden="true">→</span></a>
           <div class="studio-controls" hidden>
@@ -410,7 +413,7 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="logo">Путь покорителя</div>
-    <div class="pl"><a href="kak-my-rabotaem/">Как мы работаем</a><a href="privacy/">Конфиденциальность</a><a href="https://vkvideo.ru/playlist/-229636815_1" rel="noopener">VK Video</a><a href="https://vk.com/public229636815" rel="noopener">Сообщество VK</a><a href="https://t.me/ermolchevaleksandr" rel="noopener">Связаться с ведущим</a><a href="https://t.me/put_pokoritelya" rel="noopener">Telegram</a></div>
+    <div class="pl"><a href="kak-my-rabotaem/">Как мы работаем</a><a href="privacy/">Конфиденциальность</a><a href="https://vkvideo.ru/playlist/-932_49686171" rel="noopener">VK Видео</a><a href="https://rutube.ru/plst/1876386/" rel="noopener">RUTUBE</a><a href="https://vk.com/public229636815" rel="noopener">Сообщество VK</a><a href="https://t.me/ermolchevaleksandr" rel="noopener">Связаться с ведущим</a><a href="https://t.me/put_pokoritelya" rel="noopener">Telegram</a></div>
   </div>
   <div class="wrap support"><span class="support-l">При поддержке</span><a href="https://mipt.ru" rel="noopener" target="_blank" aria-label="МФТИ"><img src="/assets/partners/mipt.png" alt="МФТИ" width="283" height="86" loading="lazy"></a><a href="https://innopolis.university/" rel="noopener" target="_blank" aria-label="Университет Иннополис"><img src="/assets/partners/innopolis.svg" alt="Университет Иннополис" width="1146" height="350" loading="lazy"></a></div>
   <div class="wrap colophon">
@@ -431,21 +434,24 @@
   const pause = shelf.querySelector('.studio-pause');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let stopped = reducedMotion.matches;
+  const seasonLink = shelf.querySelector('.studio-season-link');
   let hovered = false;
+  let visible = true;
   let first = true;
   let page = 0;
   let timer;
 
   function schedule() {
     clearTimeout(timer);
-    if (stopped || hovered || shelf.contains(document.activeElement) || document.hidden) return;
+    if (!visible || stopped || hovered || shelf.contains(document.activeElement) || document.hidden) return;
     timer = setTimeout(() => show(page + 1), first ? 3000 : 6000);
   }
 
   function show(next, manual = false) {
     first = false;
     page = (next + pages) % pages;
-    const start = Math.min(page * perPage, cards.length - perPage);
+    const start = page * perPage;
+    seasonLink.hidden = page !== pages - 1 || cards.length % perPage === 0;
     cards.forEach((card, index) => {
       card.hidden = index < start || index >= start + perPage;
     });
@@ -456,7 +462,8 @@
   }
 
   function updatePause() {
-    pause.textContent = stopped ? 'Продолжить' : 'Пауза';
+    pause.textContent = stopped ? 'Листать' : 'Пауза';
+    pause.setAttribute('aria-label', stopped ? 'Листать выпуски автоматически' : 'Пауза в листании выпусков');
     schedule();
   }
 
@@ -476,15 +483,21 @@
   });
   shelf.addEventListener('focusin', schedule);
   shelf.addEventListener('focusout', () => setTimeout(schedule, 0));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(shelf);
+  }
   document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', event => {
-    stopped = event.matches;
+    if (event.matches) stopped = true;
     updatePause();
   });
   updatePause();
 })();
 </script>
-<script src="assets/home-studio-player.js?v=20261212-stream" defer></script>
-<script src="assets/catalog.js?v=20261202-video-events" defer></script>
+<script src="assets/home-studio-player.js?v=20261213-fixes" defer></script>
+<script src="assets/catalog.js?v=20261213-fixes" defer></script>
 </body>
 </html>

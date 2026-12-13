@@ -8,14 +8,47 @@
   const intro = { label: video.getAttribute('aria-label'), poster: video.getAttribute('poster') };
   const season = { label: 'Промо третьего сезона «Больше науки»', src: video.dataset.next };
   let showingSeason = false;
+  const captions = controls.querySelector('.studio-player-cc');
+  const track = video.querySelector('track');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let captionsOn = track.track.mode === 'showing';
   let attempt = 0;
+  let wantsPlay = !motion.matches;
+  let visible = false;
+  let selected = false;
+  let startMode = 'auto';
+
+  function syncCaptions() {
+    track.track.mode = captionsOn ? 'showing' : 'disabled';
+    captions.setAttribute('aria-pressed', String(captionsOn));
+  }
+  captions.addEventListener('click', () => {
+    captionsOn = !captionsOn;
+    syncCaptions();
+  });
+  video.addEventListener('loadedmetadata', syncCaptions);
+  syncCaptions();
 
   function sync() {
     play.textContent = video.paused ? 'Смотреть' : 'Пауза';
+    play.setAttribute('aria-label', video.paused ? 'Смотреть проморолик' : 'Пауза в проморолике');
     sound.textContent = video.muted ? 'Включить звук' : 'Выключить звук';
   }
 
+  // Visibility may suspend playback, but only a user action clears a manual pause.
+  function reconcile() {
+    if (!wantsPlay || !visible || document.hidden) {
+      ++attempt;
+      video.pause();
+      sync();
+    } else if (video.paused) {
+      if (!selected) selectFilm();
+      start();
+    }
+  }
+
   async function start() {
+    if (!wantsPlay || !visible || document.hidden) return;
     const current = ++attempt;
     try {
       await video.play();
@@ -31,20 +64,21 @@
   }
 
   play.addEventListener('click', () => {
-    if (video.paused) start();
-    else {
-      ++attempt;
-      video.pause();
-    }
+    wantsPlay = video.paused;
+    if (wantsPlay) startMode = 'manual';
+    reconcile();
   });
   sound.addEventListener('click', () => {
     video.muted = !video.muted;
+    if (!video.muted) video.dispatchEvent(new CustomEvent('pp:promo-sound', {bubbles:true}));
     sync();
   });
   ['play', 'pause', 'volumechange', 'error'].forEach(event => video.addEventListener(event, sync));
   let dispose = () => {};
   function selectFilm() {
     dispose();
+    selected = true;
+    video.dataset.promo = showingSeason ? 'season3' : 'intro';
     const mobile = !showingSeason && matchMedia('(max-width:760px)').matches;
     const name = showingSeason ? 'promo-season3' : mobile ? 'promo-mobile' : 'promo';
     const base = 'assets/video/stream/' + name + '/';
@@ -116,20 +150,45 @@
     }
   }
 
+  let lastPlayed;
+  video.addEventListener('playing', () => {
+    if (lastPlayed === video.dataset.promo) return;
+    video.dispatchEvent(new CustomEvent('pp:promo-start', {
+      bubbles: true, detail: { mode: startMode, changed: Boolean(lastPlayed) }
+    }));
+    lastPlayed = video.dataset.promo;
+  });
+
   video.addEventListener('ended', () => {
     showingSeason = !showingSeason;
     if (showingSeason) video.removeAttribute('poster');
     else video.setAttribute('poster', intro.poster);
     video.setAttribute('aria-label', showingSeason ? season.label : intro.label);
-    selectFilm();
-    start();
+    track.src = showingSeason ? 'assets/video/promo-season3.ru.vtt' : 'assets/video/promo.ru.vtt';
+    syncCaptions();
+    selected = false;
+    startMode = 'auto';
+    if (motion.matches) wantsPlay = false;
+    reconcile();
   });
 
   video.controls = false;
   controls.hidden = false;
   sync();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    selectFilm();
-    start();
+  document.addEventListener('visibilitychange', reconcile);
+  motion.addEventListener('change', event => {
+    if (event.matches) {
+      wantsPlay = false;
+      reconcile();
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      reconcile();
+    }, { threshold: [0, 0.01] }).observe(video);
+  } else {
+    visible = true;
+    reconcile();
   }
 })();

@@ -160,8 +160,8 @@
   .studio-actions, .studio-intro .studio-host { margin-top: 0; }
 }
 
-.studio-player-cc[aria-pressed="true"] { background:var(--paper); color:var(--studio-base); }
-.studio-player-controls .studio-player-cc { min-width:44px; font-weight:600; }
+.studio-player-controls .studio-player-cc[aria-pressed="true"] { background:var(--paper); color:var(--studio-base); }
+.studio-player-controls .studio-player-cc { min-width:44px; font-weight:600; transition:none; }
 .studio-season-link:not([hidden]) { display:flex; align-items:center; gap:8px; min-height:44px; color:inherit; text-underline-offset:4px; }
 .studio-list:has(+ .studio-season-link:not([hidden])) { min-block-size:calc(4 * (clamp(88px, 10.1vw, 128px) * .5625 + 21px) - 44px); }
 @media (max-width:760px) {

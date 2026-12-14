@@ -1,0 +1,160 @@
+/* Галерея гостей. Геометрия шапки и типографика совпадают с каталогом. */
+.gallery { padding-block: clamp(32px, 4vw, 64px) 76px; }
+.gallery [hidden] { display: none; }
+.portrait-heading, .portrait-bar, .portrait-summary, .portrait-seasons,
+.portrait-search, .portrait-filter, .portrait-extra, .portrait-alpha {
+  display: flex;
+  align-items: center;
+}
+.portrait-heading, .portrait-summary { justify-content: space-between; gap: 16px; }
+.portrait-heading h1 { font-size: clamp(40px, 4.7vw, 66px); letter-spacing: -.035em; }
+.portrait-search {
+  gap: 12px;
+  width: min(390px, 43%);
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink-muted);
+}
+.portrait-search:focus-within { border-color: var(--accent); color: var(--accent); }
+.portrait-search svg { flex: none; }
+.portrait-search input {
+  width: 100%; min-width: 0; height: 48px;
+  -webkit-appearance: none; appearance: none;
+  background: transparent; border: 0; border-radius: 0;
+  color: var(--ink); font: 400 16px var(--sans);
+}
+.portrait-search input::placeholder { color: #63635e; opacity: 1; }
+.portrait-bar {
+  margin-top: 32px;
+  padding: 8px 0;
+  gap: 24px;
+  border-block: 1px solid var(--rule);
+}
+.portrait-seasons { gap: 4px; }
+.gallery .chip, .portrait-order select, .gallery #greset {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 500 15px/1.25 var(--sans);
+  letter-spacing: normal; text-transform: none;
+  color: var(--ink); cursor: pointer; min-height: 44px;
+  border: none; background: transparent; padding: 0 16px;
+  border-radius: 0;
+}
+.gallery .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.gallery .portrait-filter { gap: 8px; }
+.portrait-filter svg { width: 19px; height: 19px; }
+.portrait-order { position: relative; margin-left: auto; }
+.portrait-order select {
+  -webkit-appearance: none; appearance: none; padding: 0 24px 0 4px;
+  text-align: right; text-align-last: right;
+}
+.portrait-order svg { position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.portrait-alpha { flex-wrap: wrap; margin-top: 12px; }
+.portrait-alpha a { display: grid; place-items: center; width: 44px; height: 44px; text-decoration: none; }
+.portrait-summary { height: 52px; font-size: 15px; color: var(--ink-muted); }
+.gallery #greset { padding: 0; color: var(--accent); font-size: 14px; }
+.gallery #greset[hidden] { display: none; }
+.portrait-empty { text-align: center; padding: 48px 6px; }
+.portrait-empty h2 { font-size: 30px; margin-bottom: 12px; }
+.portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px 22px;
+  list-style: none;
+}
+.gallery .gn {
+  display: flex; flex-direction: column;
+  min-width: 0; border: 0;
+  scroll-margin-top: calc(var(--head-h) + 20px);
+}
+.gallery .gn[hidden] { display: none; }
+.gallery .gn a { display: block; padding: 0; background: transparent; gap: 0; transition: color .18s; }
+.gallery .gn .portrait-main { flex: 1; }
+.portrait-photo {
+  position: relative; display: block;
+  background: var(--paper-alt); overflow: hidden;
+  aspect-ratio: 1;
+}
+.portrait-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Сместить окно кадрирования у широких студийных кадров. */
+.portrait-photo img[src$="/photo/filipp-kopylov.jpg"] { object-position: 84% center; }
+.portrait-photo img[src$="/soon/ilya-osokin.jpg"],
+.portrait-photo img[src$="/soon/ekaterina-filippova.jpg"],
+.portrait-photo img[src$="/soon/dmitriy-livanov.jpg"] { object-position: 36% center; }
+.portrait-photo img[src$="/soon/anna-stepanova.jpg"],
+.portrait-photo img[src$="/soon/vladimir-voloshin.jpg"],
+.portrait-photo img[src$="/soon/aleksey-egorov.jpg"],
+.portrait-photo img[src$="/soon/sergey-polischuk.jpg"],
+.portrait-photo img[src$="/soon/alina-osmakova.jpg"] { object-position: 28% center; }
+.portrait-photo img[src$="/soon/elena-mironenko.jpg"] { object-position: 69% center; }
+.portrait-photo::after {
+  content: ""; position: absolute; right: 10px; bottom: 10px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%231b1c1a' d='M13 10.5 24 17 13 23.5Z'/%3E%3C/svg%3E") center/contain;
+}
+.portrait-main h2 {
+  margin: 14px 0 5px;
+  font: 600 19px/1.23 var(--sans); letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.portrait-role { display: block; font-size: 14px; color: var(--ink-muted); line-height: 1.42; overflow-wrap: anywhere; hyphens: manual; }
+.portrait-extra {
+  color: var(--ink-muted); font: 500 13px/1.3 var(--sans);
+  gap: 12px; min-height: 44px; margin-top: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.gallery .gn .portrait-extra a {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-width: 44px; min-height: 44px; color: var(--accent); white-space: nowrap;
+}
+.portrait-book { margin-left: auto; }
+@media (hover: hover) {
+  .gallery .chip[aria-pressed="false"]:hover, .portrait-alpha a:hover { background: var(--paper-alt); }
+  .portrait-main:hover h2, .portrait-order select:hover { color: var(--accent); }
+  .portrait-extra a:hover, .gallery #greset:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait-photo img { transition: transform .32s ease; }
+  .portrait-main:hover img { transform: scale(1.035); }
+}
+@media (max-width: 1099px) {
+  .portrait-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px 18px; }
+}
+@media (max-width: 849px) {
+  .portrait-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .portrait-bar { gap: 8px; }
+  .gallery .chip { font-size: 14px; padding-inline: 10px; }
+  .portrait-order select { font-size: 14px; }
+}
+@media (min-width: 600px) and (max-width: 949px) {
+  .portrait-extra { gap: 8px; font-size: 12px; }
+}
+@media (max-width: 735px) {
+  .portrait-heading { align-items: stretch; flex-direction: column; gap: 16px; }
+  .portrait-search { width: 100%; }
+  .portrait-bar { margin-top: 14px; padding: 0; flex-wrap: wrap; border-top: 0; gap: 4px; }
+  .portrait-seasons { width: 100%; }
+  .portrait-seasons .chip { flex: 1 1 auto; padding: 0 4px; }
+  .gallery .portrait-filter { padding: 0 6px; gap: 6px; }
+  .portrait-summary { font-size: 14px; height: 44px; }
+  .portrait-order select { font-size: 16px; padding-right: 19px; }
+  .portrait-main h2 { font-size: 17px; }
+}
+@media (max-width: 599px) {
+  .portrait-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px 14px; }
+  .portrait-heading h1 { font-size: clamp(34px, 9.5vw, 44px); }
+  .portrait-main h2 { margin-top: 10px; }
+  .portrait-role { font-size: 13px; }
+  .portrait-extra { gap: 6px; font-size: 12px; }
+  .portrait-photo::after { width: 30px; height: 30px; bottom: 7px; right: 7px; }
+  .gallery .gn[data-first] .portrait-extra { gap: 4px; justify-content: space-between; }
+  .gallery .gn[data-first] .portrait-extra a { min-width: 44px; justify-content: center; }
+  .gallery .gn[data-first] .portrait-book { margin: 0; }
+  .gallery .gn[data-first] .portrait-book span { display: none; }
+  .gallery .gn[data-first] .portrait-book svg { width: 18px; height: 18px; }
+}
+@media (max-width: 365px) {
+  .gallery { padding-inline: 14px; }
+  .portrait-filter svg { display: none; }
+  .portrait-grid { column-gap: 12px; }
+  .portrait-search { gap: 7px; }
+  .portrait-search input::placeholder { font-size: 14px; }
+}

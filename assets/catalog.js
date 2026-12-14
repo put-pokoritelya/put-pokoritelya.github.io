@@ -285,13 +285,38 @@ function searchText(value) {
     return result + esc(text.slice(pos));
   }
 
+  // Прямые заходы с q уже учитываются при инициализации счётчика.
+  // Виртуальный просмотр передаёт факт поиска без текста, введённого в поле.
+  var lastSearch = searchText((new URLSearchParams(location.search).get('q') || '').trim());
+  var visibleSearch = '', searchTimer;
+  function recordSearch() {
+    clearTimeout(searchTimer);
+    if (!visibleSearch || visibleSearch === lastSearch || typeof window.ym !== 'function') return;
+    try {
+      window.ym(111842396, 'hit', location.pathname + '?q=internal', {
+        title: 'Результаты поиска — Путь покорителя',
+        referer: location.pathname
+      });
+      lastSearch = visibleSearch;
+    } catch (e) { /* Сбой счётчика не должен мешать поиску. */ }
+  }
+  input.addEventListener('input', function () { clearTimeout(searchTimer); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing && visibleSearch === searchText(input.value.trim())) recordSearch();
+  });
+  out.addEventListener('click', function (e) {
+    if (e.target.closest('a')) recordSearch();
+  }, true);
+
   function render(q) {
     var words = Array.from(new Set(searchText(q).split(' ').filter(Boolean)));
     out.textContent = '';
     more.hidden = true;
     count.textContent = '';
     empty.hidden = true;
-    if (!words.length) return;
+    clearTimeout(searchTimer);
+    visibleSearch = searchText(q.trim());
+    if (!words.length) { lastSearch = ''; return; }
     var hits = idx.filter(function (it) {
       return words.every(function (w) { return it.hay.includes(w); });
     });
@@ -317,6 +342,7 @@ function searchText(value) {
     }
     more.onclick = function () { appendPage(true); };
     appendPage(false);
+    if (visibleSearch !== lastSearch) searchTimer = setTimeout(recordSearch, 1100);
   }
 
   function run() {
@@ -1402,140 +1428,121 @@ function searchText(value) {
   render();
 })();
 
-/* Навигатор по героям. Строки уже отрисованы — JS прячет лишние и меняет
-   порядок, поэтому без JS страница остаётся полным списком по фамилиям.
-   Состояние живёт в URL, чтобы отфильтрованный список можно было переслать. */
+/* Галерея героев. Карточки и ссылки на выпуски доступны и без JS.
+   Фильтры и порядок сохраняются в адресе для закладок и возврата назад. */
 (function () {
   var list = document.getElementById('glist');
   if (!list) return;
 
-  var rows = [].slice.call(list.querySelectorAll('.gn'));
+  var rows = Array.from(list.querySelectorAll('.gn'));
   var search = document.getElementById('gq');
   var count = document.getElementById('gcount');
-  var empty = document.getElementById('gempty');
   var alpha = document.getElementById('galpha');
+  var empty = document.getElementById('gempty');
   var reset = document.getElementById('greset');
-  var filters = [].slice.call(document.querySelectorAll('.chip[data-gf]'));
-  var sorts = [].slice.call(document.querySelectorAll('.chip[data-gs]'));
-  var total = rows.length;
+  var sort = document.getElementById('gsort');
+  var filters = document.querySelectorAll('[data-gf]');
+  var state;
 
-  var state = { s: [], ch: false, q: '', sort: 'fam' };
-
-  function matches(r) {
-    if (state.ch && r.dataset.ch !== '1') return false;
-    if (state.s.length && !r.dataset.s.split(',').some(function (season) { return state.s.indexOf(season) >= 0; })) return false;
-    if (state.q) {
-      var hay = searchText(r.dataset.q);
-      return state.q.split(/\s+/).filter(Boolean).every(function (w) {
-        return hay.indexOf(w) > -1;
-      });
+  function setOrder() {
+    // У некоторых гостей два интервью. При выборе первого сезона важен его номер.
+    function rank(row) {
+      return (state.seasons.includes('1') && !state.seasons.includes('3') && row.dataset.first) || row.dataset.ord;
     }
-    return true;
-  }
-
-  function apply(mode) {
-    var shown = 0;
-    rows.forEach(function (r) {
-      var ok = matches(r);
-      r.hidden = !ok;
-      if (ok) shown++;
-    });
-    count.textContent = 'Показано ' + shown + ' ' +
-      plural(shown, 'герой', 'героя', 'героев') + ' из ' + total;
-    empty.hidden = shown > 0;
-
-    // Буквенная навигация врёт, когда список отфильтрован или пересортирован.
-    var clean = !state.q && !state.s.length && !state.ch && state.sort === 'fam';
-    if (alpha) alpha.hidden = !clean;
-    if (reset) reset.hidden = clean && state.sort === 'fam';
-
-    if (mode !== false) {
-      var p = new URLSearchParams();
-      if (state.q) p.set('q', state.q);
-      if (state.s.length) p.set('sezon', state.s.join(','));
-      if (state.ch) p.set('kniga', '1');
-      if (state.sort !== 'fam') p.set('sort', state.sort);
-      var qs = p.toString();
-      var url = qs ? '?' + qs : location.pathname;
-      if (url !== (location.search || location.pathname)) {
-        history[mode === 'replace' ? 'replaceState' : 'pushState'](null, '', url);
-      }
-    }
-  }
-
-  function order() {
-    var key = state.sort === 'ord' ? 'ord' : 'fam';
     var sorted = rows.slice().sort(function (a, b) {
-      if (key === 'ord') return b.dataset.ord - a.dataset.ord;
-      return a.dataset.fam < b.dataset.fam ? -1 : a.dataset.fam > b.dataset.fam ? 1 : 0;
+      return state.sort === 'fam'
+        ? a.dataset.fam.localeCompare(b.dataset.fam, 'ru')
+        : rank(b) - rank(a);
     });
-    var frag = document.createDocumentFragment();
-    sorted.forEach(function (r) { frag.appendChild(r); });
-    list.appendChild(frag);
+    sorted.forEach(function (row, index) {
+      if (list.children[index] !== row) list.insertBefore(row, list.children[index]);
+    });
   }
 
-  filters.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.dataset.gf, on = b.getAttribute('aria-pressed') === 'true';
-      b.setAttribute('aria-pressed', on ? 'false' : 'true');
-      if (k === 'ch') state.ch = !on;
-      else {
-        var v = k.slice(1), i = state.s.indexOf(v);
-        if (i > -1) state.s.splice(i, 1); else state.s.push(v);
+  function display(mode) {
+    var shown = 0;
+    var words = searchText(search.value.trim()).split(' ').filter(Boolean);
+    var filtered = words.length || state.seasons.length || state.book;
+    rows.forEach(function (row) {
+      var data = row.dataset;
+      var matchesSeason = !state.seasons.length || data.s.split(',').some(function (s) {
+        return state.seasons.includes(s);
+      });
+      var hay = searchText(data.q);
+      row.hidden = !matchesSeason || (state.book && data.ch !== '1') ||
+        !words.every(function (word) { return hay.includes(word); });
+      if (!row.hidden) shown++;
+      if (data.first) {
+        var first = state.seasons.includes('1') && !state.seasons.includes('3');
+        var main = row.querySelector('.portrait-main');
+        var name = row.querySelector('h2').textContent;
+        main.hash = first ? 'pervyy-vypusk' : 'novyy-vypusk';
+        main.setAttribute('aria-label', name + (first ? ', 1 сезон' : ', 3 сезон'));
       }
-      apply('push');
     });
-  });
-
-  sorts.forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.sort = b.dataset.gs;
-      sorts.forEach(function (x) {
-        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-      });
-      order(); apply('push');
+    count.textContent = filtered ? 'Найдено ' + shown + ' из ' + rows.length :
+      shown + ' ' + plural(shown, 'герой', 'героя', 'героев');
+    empty.hidden = shown > 0;
+    alpha.hidden = !!filtered || state.sort !== 'fam';
+    reset.hidden = !filtered;
+    sort.value = state.sort;
+    filters.forEach(function (button) {
+      var key = button.dataset.gf;
+      var on = key === 'ch' ? state.book : key === 'all' ? !state.seasons.length : state.seasons.includes(key.slice(1));
+      button.setAttribute('aria-pressed', String(on));
     });
-  });
-
-  if (search) {
-    search.addEventListener('input', function () {
-      state.q = searchText(search.value.trim());
-      apply('replace');
-    });
+    if (!mode) return;
+    var url = new URL(location.href);
+    ['q', 'sezon', 'kniga', 'sort'].forEach(function (key) { url.searchParams.delete(key); });
+    if (words.length) url.searchParams.set('q', search.value.trim());
+    if (state.seasons.length) url.searchParams.set('sezon', state.seasons.join(','));
+    if (state.book) url.searchParams.set('kniga', '1');
+    if (state.sort === 'fam') url.searchParams.set('sort', 'fam');
+    url.hash = '';
+    if (url.href !== location.href) history[mode + 'State'](null, '', url.href);
   }
 
-  if (reset) {
-    reset.addEventListener('click', function () {
-      state = { s: [], ch: false, q: '', sort: 'fam' };
-      if (search) search.value = '';
-      filters.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      sorts.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.dataset.gs === 'fam' ? 'true' : 'false');
-      });
-      order(); apply('push');
+  filters.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var key = button.dataset.gf;
+      if (key === 'ch') state.book = !state.book;
+      else if (key === 'all') state.seasons = [];
+      else {
+        var s = key.slice(1);
+        var index = state.seasons.indexOf(s);
+        if (index >= 0) state.seasons.splice(index, 1);
+        else state.seasons.push(s);
+        if (state.seasons.length === 3) state.seasons = [];
+      }
+      setOrder();
+      display('push');
     });
-  }
-
-  // Состояние из адреса: ссылку с фильтром можно переслать, а «Назад» —
-  // вернуться к предыдущей выборке, а не уйти со страницы.
+  });
+  sort.addEventListener('change', function () {
+    state.sort = sort.value;
+    setOrder();
+    display('push');
+  });
+  search.addEventListener('input', function () { display('replace'); });
+  reset.addEventListener('click', function () {
+    state.seasons = [];
+    state.book = false;
+    search.value = '';
+    setOrder();
+    display('push');
+    search.focus({preventScroll:true});
+  });
   function fromUrl() {
     var p = new URLSearchParams(location.search);
-    state = { s: [], ch: false, q: '', sort: 'fam' };
-    if (p.get('q')) { state.q = searchText(p.get('q')); }
-    if (search) search.value = p.get('q') || '';
-    if (p.get('sezon')) state.s = p.get('sezon').split(',');
-    if (p.get('kniga')) state.ch = true;
-    if (p.get('sort')) state.sort = p.get('sort');
-    filters.forEach(function (b) {
-      var k = b.dataset.gf;
-      var on = k === 'ch' ? state.ch : state.s.indexOf(k.slice(1)) > -1;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    sorts.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.dataset.gs === state.sort ? 'true' : 'false');
-    });
-    order();
-    apply(false);
+    var letter = location.hash.startsWith('#l-');
+    state = {
+      seasons: ['1', '2', '3'].filter(function (s) { return (p.get('sezon') || '').split(',').includes(s); }),
+      book: p.get('kniga') === '1',
+      sort: letter || p.get('sort') === 'fam' ? 'fam' : 'ord'
+    };
+    search.value = p.get('q') || '';
+    setOrder();
+    display();
   }
   window.addEventListener('popstate', fromUrl);
   fromUrl();

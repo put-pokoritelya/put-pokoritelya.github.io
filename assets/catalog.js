@@ -1116,6 +1116,11 @@ function searchText(value) {
     on ? box.setAttribute('data-open', '') : box.removeAttribute('data-open');
   }
 
+  // При возврате из кеша браузер восстанавливает и открытое меню, и фильтры.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !panel.hidden) setOpen(false);
+  });
+
   btn.addEventListener('click', function () {
     var willOpen = panel.hidden;
     setOpen(willOpen);

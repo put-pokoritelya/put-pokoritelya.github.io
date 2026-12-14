@@ -1550,9 +1550,10 @@ function searchText(value) {
     display();
   }
   window.addEventListener('popstate', fromUrl);
-  // Safari может очистить поле с autocomplete="off" при возврате из кеша.
+  // Safari может очистить поле с autocomplete="off" после pageshow.
+  // Восстанавливаем фильтры из адреса, когда браузер закончил возврат.
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted) fromUrl();
+    if (e.persisted) requestAnimationFrame(fromUrl);
   });
   fromUrl();
 })();

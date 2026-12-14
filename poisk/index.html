@@ -24,6 +24,10 @@
 
 <link rel="stylesheet" href="../assets/fonts/site-fonts.css?v=20261212">
 <link rel="stylesheet" href="../assets/site.css?v=20261213-fixes">
+<style>
+  /* На сенсорном экране .chip получает display:inline-flex даже при hidden. */
+  #gq-out + .chip[hidden] { display: none; }
+</style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){

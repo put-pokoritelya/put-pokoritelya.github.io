@@ -76,6 +76,8 @@
 .portrait-photo img { width: 100%; height: 100%; object-fit: cover; }
 /* Сместить окно кадрирования у широких студийных кадров. */
 .portrait-photo img[src$="/photo/filipp-kopylov.jpg"] { object-position: 84% center; }
+.portrait-photo img[src$="/soon/aleksey-savvateev.jpg"],
+.portrait-photo img[src$="/soon/aleksandr-gasnikov.jpg"] { object-position: 16% center; }
 .portrait-photo img[src$="/soon/ilya-osokin.jpg"],
 .portrait-photo img[src$="/soon/ekaterina-filippova.jpg"],
 .portrait-photo img[src$="/soon/dmitriy-livanov.jpg"] { object-position: 36% center; }

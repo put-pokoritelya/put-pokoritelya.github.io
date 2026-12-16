@@ -7,6 +7,11 @@ from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "index.html"
+PICK_ORDER = {
+    "vypuski/aleksandr-pushnoy/": 0,
+    "vypuski/dmitriy-livanov/": 1,
+    "vypuski/aleksandr-gasnikov/": 2,
+}
 
 
 def read(path):
@@ -26,18 +31,23 @@ def counted(n, one, few, many):
 
 
 def build_stories(cards, heroes):
-    # The catalog is already in release order. Never silently omit a missing portrait.
-    current = [card for card in cards if 'data-season="3"' in card]
+    current = [
+        (urljoin("vypuski/", re.search(r'<a href="([^"]+)"', card)[1]), card)
+        for card in cards if 'data-season="3"' in card
+    ]
+    # Keep the latest episode first and preserve release order after the editorial picks.
+    current[1:] = sorted(
+        current[1:], key=lambda entry: PICK_ORDER.get(entry[0].partition('#')[0], len(PICK_ORDER))
+    )
     portraits = {}
     for item in heroes:
         url = urljoin("geroi/", re.search(r'<a href="([^"]+)"', item)[1]).partition('#')[0]
-        portrait = re.search(r'(\.\./assets/responsive/[^,"\s]+-128\.webp) 128w', item)
+        portrait = re.search(r'(\.\./assets/responsive/[^,"\s]+-(128|480)\.webp) \2w', item)
         if portrait:
             portraits[url] = urljoin("geroi/", portrait[1])
     stories = []
     seen = set()
-    for item in current:
-        url = urljoin("vypuski/", re.search(r'<a href="([^"]+)"', item)[1])
+    for url, item in current:
         title = re.search(r'data-title="([^"]+)"', item)
         if url in seen or not title or not url.startswith('vypuski/'):
             raise ValueError(f"Check address and title for {url}")
@@ -56,8 +66,12 @@ def build_stories(cards, heroes):
             if not src or not (ROOT / src).is_file():
                 raise ValueError(f"Check portrait for {guest}")
             lazy = ' loading="lazy"' if len(stories) >= 4 else ''
+            retina = src.replace('-128.webp', '-192.webp')
+            srcset = ''
+            if not lazy and retina != src and (ROOT / retina).is_file():
+                srcset = f' srcset="{retina} 2x"'
             stories.append(f'''<li><a href="{url}">
-            <img src="{src}" width="58" height="58" alt=""{lazy}>
+            <img src="{src}"{srcset} width="58" height="58" alt=""{lazy}>
             <span><small>{guest}</small><strong>{title}</strong></span>
           </a></li>''')
     if len(stories) < 5:

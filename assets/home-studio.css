@@ -179,6 +179,8 @@
 .studio-picks .studio-list { border-bottom:1px solid var(--studio-rule); }
 .studio-list a { display:grid; grid-template-columns:58px 1fr; align-items:center; gap:16px; padding:9px 0; text-decoration:none; }
 .studio-list img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 34%; }
+.studio-list img[src*="soon-dmitriy-livanov."] { object-position:24% center; }
+.studio-list img[src*="soon-aleksandr-gasnikov."] { object-position:16% center; }
 .studio-list small { display:block; color:var(--studio-soft); font:13px/1.4 var(--sans); margin-bottom:3px; }
 .studio-list strong { display:block; font:500 clamp(14px,1.12vw,16px)/1.29 var(--sans); text-wrap:pretty; }
 .studio-home :is(.studio-watch,.studio-list a):hover { text-decoration:none; }
